@@ -1,8 +1,9 @@
 # News sources
 
-Sources the scheduled news task checks for new Microsoft Copilot, Copilot Studio and Power Platform news.
-Facts in posts come from Tier 1 (official Microsoft) sources. Tier 2 and 3 sources are for spotting stories
-and context only, and anything found there is confirmed in an official Microsoft source before it is posted.
+Sources the scheduled news task checks for new Microsoft Copilot, Copilot Studio and Power Platform news,
+and news about using Claude and Claude Code in Microsoft enterprise environments.
+Facts in posts come from Tier 1 sources: official Microsoft pages, and for Claude topics also official Anthropic pages. Tier 2 and 3 sources are for spotting stories
+and context only, and anything found there is confirmed in an official Microsoft (or, for Claude topics, Anthropic) source before it is posted.
 
 | Source | Tier | URL | What it is good for |
 |---|---|---|---|
@@ -22,3 +23,18 @@ and context only, and anything found there is confirmed in an official Microsoft
 | Thurrott.com | 2 | https://www.thurrott.com/feed | Analysis, preview builds |
 | Reddit r/Copilot, r/Microsoft365 | 3 | https://www.reddit.com/r/Copilot/.json | User pain points, bugs |
 | NewsNow Microsoft Copilot | 3 | https://www.newsnow.co.uk/h/Technology/Software/Microsoft/Copilot | Breaking-news aggregation |
+
+## Claude and Claude Code in Microsoft environments
+
+Sources for news about using Claude, Claude Code and Anthropic models in Microsoft enterprise environments:
+Microsoft Foundry on Azure, Microsoft 365 Copilot and Copilot Studio.
+
+| Source | Tier | URL | What it is good for |
+|---|---|---|---|
+| Anthropic news | 1 | https://www.anthropic.com/news | Model releases, Claude Code launches, partnership announcements with Microsoft |
+| Claude Code docs: Microsoft Foundry | 1 | https://code.claude.com/docs/en/microsoft-foundry | Official setup of Claude Code with Microsoft Foundry: authentication, models, settings |
+| Claude Code changelog | 1 | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | New Claude Code versions, enterprise and admin features |
+| Microsoft Learn: Configure Claude Code with Foundry | 1 | https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/configure-claude-code | Microsoft's guide to running Claude Code on Azure with Entra ID |
+| Microsoft Azure blog | 1 | https://azure.microsoft.com/en-us/blog/ | Claude models in Microsoft Foundry: availability, regions, new models |
+| All things Azure (Microsoft Dev Blogs) | 1 | https://devblogs.microsoft.com/all-things-azure/ | Hands-on guides for Claude Code with Foundry in enterprise setups |
+| Microsoft Learn: Anthropic as a subprocessor in Microsoft 365 Copilot | 1 | https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-to-ai-subprocessor | Admin controls, EU Data Boundary status for Claude in Copilot |
