@@ -11,6 +11,9 @@ and context only, and anything found there is confirmed in an official Microsoft
 | Copilot Studio monthly updates | 1 | https://www.microsoft.com/en-us/copilot/blog/copilot-studio/content-type/monthly-updates/ | Agents, multi-agent orchestration, connectors |
 | Microsoft Tech Community | 1 | https://techcommunity.microsoft.com/t5/custom/page/page-id/rss-feeds | Engineering blogs, admin and security guidance |
 | Microsoft 365 Copilot release notes | 1 | https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes | Dated list of shipped features and admin controls |
+| Microsoft Power Platform blog | 1 | https://www.microsoft.com/en-us/power-platform/blog/ | Power Apps, Power Automate, Power Pages and Dataverse releases, monthly feature updates |
+| Power Platform important changes | 1 | https://learn.microsoft.com/en-us/power-platform/important-changes-coming | Deprecations and retirements with dates |
+| Partner Center announcements | 1 | https://learn.microsoft.com/en-us/partner-center/announcements/ | Licensing, pricing, offers and billing changes (monthly pages) |
 | GitHub Copilot blog and changelog | 1 (dev) | https://github.blog/ai-and-ml/github-copilot/feed/ | Developer Copilot features |
 | Windows Experience Blog | 2 | https://blogs.windows.com/feed/ | Copilot in Windows, Copilot+ PCs |
 | The Official Microsoft Blog | 2 | https://blogs.microsoft.com/feed/ | Strategy, partnerships, keynotes |
