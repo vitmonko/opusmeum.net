@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f3f4f6"/>
+  <!-- empty dashed base, left -->
+  <rect x="150" y="430" width="360" height="90" rx="14" fill="none" stroke="#000" stroke-width="10" stroke-dasharray="26 20"/>
+  <rect x="190" y="200" width="280" height="200" rx="14" fill="#dfe2e6"/>
+  <!-- arrow moving right -->
+  <path d="M560 315 H700" stroke="#000" stroke-width="14" stroke-linecap="round"/>
+  <path d="M665 275 L710 315 L665 355" fill="none" stroke="#000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- standalone square -->
+  <rect x="770" y="140" width="300" height="300" rx="18" fill="#fff" stroke="#000" stroke-width="14"/>
+  <circle cx="920" cy="250" r="58" fill="#000"/>
+  <path d="M850 390 H990" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <path d="M830 340 H1010" stroke="#dfe2e6" stroke-width="12" stroke-linecap="round"/>
+  <!-- ground line -->
+  <path d="M740 500 H1100" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+</svg>

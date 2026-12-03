@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f3f4f6"/>
+  <!-- chat bubble -->
+  <path d="M110 170 H420 A30 30 0 0 1 450 200 V380 A30 30 0 0 1 420 410 H220 L160 470 V410 H110 A30 30 0 0 1 80 380 V200 A30 30 0 0 1 110 170 Z" fill="#fff" stroke="#000" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M140 250 H390" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <path d="M140 310 H320" stroke="#dfe2e6" stroke-width="12" stroke-linecap="round"/>
+  <!-- connecting line -->
+  <path d="M450 290 H790" stroke="#000" stroke-width="14" stroke-linecap="round"/>
+  <!-- approval circle with check -->
+  <circle cx="620" cy="290" r="78" fill="#fff" stroke="#000" stroke-width="14"/>
+  <path d="M582 292 L610 320 L662 262" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- target system -->
+  <rect x="790" y="140" width="320" height="320" rx="22" fill="#000"/>
+  <rect x="850" y="210" width="200" height="180" rx="12" fill="#fff"/>
+  <path d="M885 260 H1015" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <path d="M885 310 H980" stroke="#dfe2e6" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="1000" cy="350" r="14" fill="#000"/>
+</svg>
