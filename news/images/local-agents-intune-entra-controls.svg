@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f3f4f6"/>
+  <!-- laptop -->
+  <rect x="120" y="150" width="440" height="300" rx="22" fill="#fff" stroke="#000" stroke-width="16"/>
+  <path d="M70 480 H610 L580 520 H100 Z" fill="#000" stroke="#000" stroke-width="16" stroke-linejoin="round"/>
+  <!-- terminal prompt on screen -->
+  <path d="M205 250 L265 300 L205 350" fill="none" stroke="#000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300 350 H390" stroke="#000" stroke-width="18" stroke-linecap="round"/>
+  <!-- identity card -->
+  <path d="M568 175 H700" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <rect x="700" y="70" width="330" height="210" rx="24" fill="#fff" stroke="#000" stroke-width="16"/>
+  <circle cx="790" cy="165" r="42" fill="#000"/>
+  <rect x="860" y="130" width="125" height="20" rx="10" fill="#000"/>
+  <rect x="860" y="175" width="90" height="20" rx="10" fill="#dfe2e6"/>
+  <!-- gate between device and tools -->
+  <rect x="790" y="300" width="30" height="170" rx="10" fill="#000"/>
+  <!-- allowed tool -->
+  <path d="M568 335 H900" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <rect x="900" y="303" width="64" height="64" rx="12" fill="#000"/>
+  <!-- blocked tool -->
+  <path d="M568 428 H790" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <path d="M845 428 H885" stroke="#9aa0a8" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 22"/>
+  <rect x="905" y="400" width="56" height="56" rx="12" fill="none" stroke="#9aa0a8" stroke-width="10" stroke-dasharray="14 12"/>
+</svg>
