@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Opus Meum | Power Platform and AI consultancy</title>
   <meta name="description" content="Opus Meum builds business apps, automation, reporting and AI agents on Microsoft Power Platform, Microsoft 365 and Azure AI.">
@@ -12,6 +12,11 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://opusmeum.net/">
+  <meta property="og:image" content="https://opusmeum.net/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Opus Meum logo with the line Microsoft 365, Power Platform and AI">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://opusmeum.net/">
   <link rel="alternate" hreflang="en" href="https://opusmeum.net/">
@@ -20,9 +25,8 @@
   <link rel="alternate" hreflang="x-default" href="https://opusmeum.net/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Opus Meum","url":"https://opusmeum.net/","logo":"https://opusmeum.net/logo.svg","email":"vitalijus@opusmeum.net","sameAs":["https://www.linkedin.com/company/opus-meum/"]}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/urbanist-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/urbanist.css">
   <link rel="stylesheet" href="/styles.css">
   <script src="/main.js" defer></script>
 </head>
@@ -46,18 +50,24 @@
         <span class="brand-name">Opus Meum</span>
       </a>
       <nav class="nav" aria-label="Main">
-        <a href="#services">Services</a>
-        <a href="#ai">AI</a>
-        <a href="#projects">Projects</a>
-        <a href="#approach">Approach</a>
-        <a href="#about">About</a>
-        <a href="#news">News</a>
+        <div class="nav-links" id="site-menu">
+          <a href="#services">Services</a>
+          <a href="#ai">AI</a>
+          <a href="#projects">Projects</a>
+          <a href="#approach">Approach</a>
+          <a href="#about">About</a>
+          <a href="#news">News</a>
+          <a class="nav-contact" href="#contact">Contact</a>
+        </div>
         <a class="btn btn-solid" href="#contact">Contact</a>
         <div class="lang" aria-label="Language">
           <a href="/" hreflang="en" lang="en" aria-current="true" title="English">EN</a>
           <a href="/lt/" hreflang="lt" lang="lt" title="Lietuvių">LT</a>
           <a href="/de/" hreflang="de" lang="de" title="Deutsch">DE</a>
         </div>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>
+          <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -96,7 +106,12 @@
           <p>Companies in life sciences, telecom, chemicals, food and software engineering.</p>
         </div>
       </div>
-      <div class="xp-marquee">
+      <div class="wrap xp-controls">
+        <button class="xp-toggle" type="button" aria-pressed="false" aria-controls="xp-marquee" data-pause="Pause" data-play="Play" hidden>
+          <span class="xp-toggle-icon" aria-hidden="true"></span><span class="xp-toggle-label">Pause</span>
+        </button>
+      </div>
+      <div class="xp-marquee" id="xp-marquee">
         <ul class="xp-track">
             <li class="xp-card">
               <span class="xp-top"><span class="xp-tag">Life sciences</span><span class="xp-country">Switzerland</span></span>

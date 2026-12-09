@@ -178,7 +178,7 @@ def chrome(lang):
     footer = re.search(r'<footer class="site-footer">.*?</footer>', page, re.S).group(0)
     skip = re.search(r'<a class="skip"[^>]*>.*?</a>', page).group(0)
     keep = [l for l in head.splitlines() if re.search(
-        r'charset|viewport|Content-Security-Policy|referrer|theme-color|rel="icon"|preconnect|fonts.googleapis.com/css2|styles.css|main.js', l)]
+        r'charset|viewport|Content-Security-Policy|referrer|theme-color|rel="icon"|preconnect|fonts.googleapis.com/css2|urbanist|styles.css|main.js', l)]
     return page, "\n".join(keep), header, footer, skip
 
 

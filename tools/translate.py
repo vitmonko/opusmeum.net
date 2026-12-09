@@ -218,6 +218,21 @@ T = [
  ('Companies in life sciences, telecom, chemicals, food and software engineering.',
   'Gyvybės mokslų, telekomunikacijų, chemijos, maisto ir programinės įrangos inžinerijos įmonės.',
   'Unternehmen aus Life Sciences, Telekommunikation, Chemie, Lebensmitteln und Software Engineering.'),
+ ('<span class="menu-label">Menu</span>',
+  '<span class="menu-label">Meniu</span>',
+  '<span class="menu-label">Menü</span>'),
+ ('<a class="nav-contact" href="#contact">Contact</a>',
+  '<a class="nav-contact" href="#contact">Kontaktai</a>',
+  '<a class="nav-contact" href="#contact">Kontakt</a>'),
+ ('data-pause="Pause" data-play="Play"',
+  'data-pause="Pristabdyti" data-play="Paleisti"',
+  'data-pause="Anhalten" data-play="Abspielen"'),
+ ('<span class="xp-toggle-label">Pause</span>',
+  '<span class="xp-toggle-label">Pristabdyti</span>',
+  '<span class="xp-toggle-label">Anhalten</span>'),
+ ('content="Opus Meum logo with the line Microsoft 365, Power Platform and AI"',
+  'content="Opus Meum logotipas su užrašu Microsoft 365, Power Platform and AI"',
+  'content="Opus-Meum-Logo mit dem Text Microsoft 365, Power Platform and AI"'),
 ]
 missing = [e for e,_,_ in T if e not in src]
 if missing:

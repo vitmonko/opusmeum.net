@@ -108,3 +108,38 @@ if (copyButton) {
   render();
   setInterval(render, 30000);
 })();
+
+// Mobile menu: below 1100px the section links sit behind a Menu button.
+(() => {
+  const header = document.querySelector('.site-header');
+  const button = header && header.querySelector('.menu-toggle');
+  const panel = document.getElementById('site-menu');
+  if (!button || !panel) return;
+  button.hidden = false;
+  const setOpen = (open) => {
+    header.classList.toggle('menu-open', open);
+    button.setAttribute('aria-expanded', String(open));
+  };
+  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  panel.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('menu-open')) { setOpen(false); button.focus(); }
+  });
+  document.addEventListener('click', (e) => { if (!header.contains(e.target)) setOpen(false); });
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+})();
+
+// Pause/Play for the client cards carousel (moving content needs a pause control, WCAG 2.2.2).
+(() => {
+  const button = document.querySelector('.xp-toggle');
+  const marquee = document.getElementById('xp-marquee');
+  if (!button || !marquee) return;
+  button.hidden = false;
+  const label = button.querySelector('.xp-toggle-label');
+  button.addEventListener('click', () => {
+    const paused = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', String(paused));
+    marquee.classList.toggle('is-paused', paused);
+    label.textContent = paused ? button.dataset.play : button.dataset.pause;
+  });
+})();

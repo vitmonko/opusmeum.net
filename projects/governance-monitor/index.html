@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Governance Monitor for SharePoint, Power Apps and agents | Opus Meum</title>
 <meta name="description" content="A governance monitor for SharePoint, Power Apps, Power Automate and Copilot agents that runs on standard Microsoft 365 licences, with more controls for tenants that have premium licences.">
@@ -11,12 +11,15 @@
 <meta property="og:description" content="Finds ownerless, inactive and overshared sites, apps, flows and agents. Runs on standard Microsoft 365 licences. In development, pilot tenants wanted.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opusmeum.net/projects/governance-monitor/">
+<meta property="og:image" content="https://opusmeum.net/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://opusmeum.net/projects/governance-monitor/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/urbanist-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/urbanist.css">
 <link rel="stylesheet" href="/projects/assets/check.css">
 <link rel="stylesheet" href="/projects/assets/product.css">
 <link rel="stylesheet" href="/projects/governance-monitor/gm.css">
