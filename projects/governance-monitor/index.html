@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Governance Monitor for SharePoint, Power Apps and agents | Opus Meum</title>
-<meta name="description" content="A governance monitor for SharePoint, Power Apps, Power Automate and Copilot agents that runs on standard Microsoft 365 licences, with more controls for tenants that have premium licences.">
-<meta property="og:title" content="Governance Monitor for SharePoint, Power Apps and agents | Opus Meum">
-<meta property="og:description" content="Finds ownerless, inactive and overshared sites, apps, flows and agents. Runs on standard Microsoft 365 licences. In development, pilot tenants wanted.">
+<title>SharePoint Governance Monitor Pilot | Opus Meum</title>
+<meta name="description" content="A proposed SharePoint governance pilot from Opus Meum. Identify ownership, activity and sharing risks and track owner decisions.">
+<meta property="og:title" content="SharePoint Governance Monitor Pilot | Opus Meum">
+<meta property="og:description" content="SharePoint governance reviews, from finding to resolution. Enquire about the Governance Monitor pilot.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opusmeum.net/projects/governance-monitor/">
 <meta property="og:image" content="https://opusmeum.net/images/share.png">
@@ -33,9 +33,9 @@
     <nav class="pnav" aria-label="Page">
       <a href="#checks">Checks</a>
       <a href="#reports">Reports</a>
-      <a href="#power-platform">Power Platform</a>
-      <a href="#premium">Premium</a>
-      <a class="btn btn-solid btn-sm" href="mailto:vitalijus@opusmeum.net?subject=Governance%20Monitor%20pilot">Request pilot access</a>
+      <a href="#power-platform">Roadmap</a>
+      <a href="#premium">Requirements</a>
+      <a class="btn btn-solid btn-sm" href="#pilot">Discuss a pilot</a>
     </nav>
   </div>
 </header>
@@ -46,19 +46,19 @@
   <section class="sec hero" data-enter>
     <div class="wrap">
       <div class="hero-copy">
-        <p class="status"><span class="dot" aria-hidden="true"></span>In development, pilot tenants wanted</p>
-        <h1>Governance monitor for SharePoint, Power Apps and agents</h1>
-        <p class="lede">Finds ownerless, inactive and overshared sites, apps, flows and agents every night, asks owners what they still need, and runs on the Microsoft 365 licences you already have.</p>
-        <p class="fact">The core monitor needs no premium licences: SharePoint lists, standard Power Automate connectors and a SharePoint app. Premium licences add more controls.</p>
+        <p class="status"><span class="dot" aria-hidden="true"></span>In development · Pilot enquiries open</p>
+        <h1>SharePoint governance reviews, from finding to resolution</h1>
+        <p class="lede">Find sites with ownership, activity or sharing risks. Give site owners a way to review each finding and give IT a record of what was decided.</p>
+        <p class="fact"><strong>Proposed pilot scope.</strong> One SharePoint Online tenant, an agreed set of sites and checks, an owner review cycle, and a findings summary. We confirm available checks and prerequisites before onboarding.</p>
         <div class="actions">
-          <a class="btn btn-solid" href="mailto:vitalijus@opusmeum.net?subject=Governance%20Monitor%20pilot">Request pilot access</a>
+          <a class="btn btn-solid" href="#pilot">Discuss a pilot</a>
           <a class="btn btn-line" href="https://vitmonko.github.io/opusmeum.ai/sharepoint-governance/">Take the SharePoint check</a>
         </div>
-        <p class="pilot-fit"><b>Who the pilot fits:</b> one Microsoft 365 tenant with SharePoint Online and Power Platform, where a SharePoint administrator can install the app and a Power Platform administrator can set up the admin connectors.</p>
+        <p class="pilot-fit">For Microsoft 365 teams preparing for Copilot or reviewing site ownership and external sharing.</p>
       </div>
 
-      <div class="app-frame" role="img" aria-label="Governance Monitor dashboard with a tenant health score of 64, four finding counts and a list of open findings">
-        <div class="app-bar"><i></i><i></i><i></i><span>Governance Monitor</span></div>
+      <div class="app-frame" role="img" aria-label="Illustrative dashboard with sample data, including a health score of 64, four finding counts and a list of open findings">
+        <div class="app-bar"><i></i><i></i><i></i><span>Illustrative dashboard · Sample data</span></div>
         <div class="app-body">
           <aside class="app-side" aria-hidden="true">
             <b class="on">Overview</b><b>Sites</b><b>Findings</b><b>Reviews</b><b>Policies</b>
@@ -94,14 +94,14 @@
   <section class="sec" id="checks">
     <div class="wrap">
       <div class="sec-head">
-        <h2>17 checks in six areas</h2>
-        <p>Each check has a threshold and a severity you set. Every site gets a health score from 0 to 100, so you can see the trend month by month.</p>
+        <h2>SharePoint checks under development</h2>
+        <p>The design covers 17 checks across six areas. The first scan uses the sites and checks agreed during onboarding.</p>
       </div>
       <ul class="cards">
         <li class="card"><span class="n">3 checks</span><h3>Finds sites without owners</h3><p>One owner or none, and owners whose accounts are disabled.</p></li>
         <li class="card"><span class="n">2 checks</span><h3>Flags inactive sites</h3><p>Sites and teams with no activity for 90, 180 or 365 days.</p></li>
         <li class="card"><span class="n">3 checks</span><h3>Lists external sharing</h3><p>Guests, Anyone links and sites shared wider than your policy.</p></li>
-        <li class="card"><span class="n">3 checks</span><h3>Shows overshared sites</h3><p>Sites open to Everyone except external users, found before Copilot surfaces them.</p></li>
+        <li class="card"><span class="n">3 checks</span><h3>Shows overshared sites</h3><p>Broad grants such as Everyone except external users.</p></li>
         <li class="card"><span class="n">3 checks</span><h3>Ranks storage use</h3><p>Sites near quota, libraries over 5,000 items and high version limits.</p></li>
         <li class="card"><span class="n">3 checks</span><h3>Checks site hygiene</h3><p>Naming rules, missing sensitivity labels and sites without a description.</p></li>
       </ul>
@@ -112,15 +112,15 @@
   <section class="sec" id="how">
     <div class="wrap split">
       <div>
-        <h2>Built on standard Microsoft 365 parts</h2>
-        <p class="sub">Scheduled Power Automate flows read the SharePoint admin site with standard connectors. Results go to SharePoint lists, and a SharePoint web part in React shows them.</p>
+        <h2>Proposed tenant-hosted design</h2>
+        <p class="sub">The design uses Power Automate for collection, SharePoint lists for findings, and a SharePoint Framework (SPFx) dashboard. We confirm data sources, connections and permissions with your IT team.</p>
         <ul class="ticks">
-          <li>No Power Apps or Power Automate premium licences</li>
-          <li>No third-party cloud service</li>
-          <li>An Azure function is optional, for tenants with thousands of sites</li>
+          <li>Agree which sites and metadata the scan can access</li>
+          <li>Store pilot findings in a tenant-owned governance site</li>
+          <li>Review optional integrations separately</li>
         </ul>
       </div>
-      <div class="diagram" aria-label="Diagram: SharePoint admin site and Microsoft Graph feed Power Automate flows, which write to SharePoint lists; the dashboard reads the lists and Teams sends owner reviews" role="img">
+      <div class="diagram" aria-label="Proposed architecture: SharePoint and Microsoft 365 inventory feed Power Automate, with results in SharePoint lists for the dashboard and owner reviews" role="img">
         <svg viewBox="0 0 520 420" aria-hidden="true" focusable="false">
           <g class="lines">
             <path id="l1" d="M150 82 C 170 82, 165 182, 185 182"/>
@@ -139,7 +139,7 @@
         </svg>
         <div class="gm-s7 node"><b>SharePoint admin site</b><span>All sites, storage, activity</span></div>
         <div class="gm-s8 node"><b>Microsoft 365 groups</b><span>Owners, members, guests</span></div>
-        <div class="gm-s9 node main"><b>Power Automate</b><span>Nightly scan, standard connectors</span></div>
+        <div class="gm-s9 node main"><b>Power Automate</b><span>Scheduled collection</span></div>
         <div class="gm-s10 node"><b>SharePoint lists</b><span>Sites, findings, reviews, log</span></div>
         <div class="gm-s11 node"><b>Dashboard</b><span>React web part</span></div>
         <div class="gm-s12 node"><b>Teams and Outlook</b><span>Owner reviews, alerts</span></div>
@@ -152,12 +152,12 @@
     <div class="wrap split">
       <div>
         <h2>Site owners confirm what stays</h2>
-        <p class="sub">Every quarter, each owner gets a Teams card for the sites they own: keep, archive or fix sharing. If nobody answers within 14 days, it goes to their manager.</p>
-        <p class="sub">From the dashboard, admins can set a site to read-only, add a backup owner or remove broad access. Every action is logged.</p>
+        <p class="sub">The proposed review lets owners recommend keeping a site, archiving it or reviewing its sharing. The pilot records each decision for IT follow-up.</p>
+        <p class="sub">A SharePoint administrator reviews and applies changes, such as setting a site to read-only. Automated remediation is planned separately.</p>
       </div>
       <div class="review" id="review">
         <div class="tcard">
-          <div class="tcard-top"><span class="tlogo" aria-hidden="true">GM</span><span><b>Governance Monitor</b><small>Quarterly site review</small></span></div>
+          <div class="tcard-top"><span class="tlogo" aria-hidden="true">GM</span><span><b>Governance Monitor</b><small>Illustrative owner review</small></span></div>
           <p class="tq">Is <b>HR Onboarding 2023</b> still needed?</p>
           <ul class="tfacts">
             <li><span>Last activity</span><b>412 days ago</b></li>
@@ -166,10 +166,10 @@
           </ul>
           <div class="tbtns">
             <span class="tb" data-step="keep">Keep</span>
-            <span class="tb" data-step="archive">Archive</span>
-            <span class="tb" data-step="fix">Fix sharing</span>
+            <span class="tb" data-step="archive">Recommend for archive</span>
+            <span class="tb" data-step="fix">Review sharing</span>
           </div>
-          <p class="tdone" aria-live="off">Archived. The site is read-only and IT has been told.</p>
+          <p class="tdone" aria-live="off">Recommendation recorded for IT review.</p>
         </div>
         <button class="btn btn-text pause" type="button" aria-pressed="false" id="pause">Pause animation</button>
       </div>
@@ -180,8 +180,8 @@
   <section class="sec" id="changes">
     <div class="wrap split">
       <div>
-        <h2>Changes, deadlines and exceptions</h2>
-        <p class="sub">Every scan is compared with the last one, and every finding gets an owner and a due date.</p>
+        <h2>Planned follow-up controls</h2>
+        <p class="sub">The roadmap adds scan-to-scan changes, owners and deadlines for findings, and time-limited exceptions.</p>
         <ul class="mini">
           <li><h3>Shows permission changes</h3><p>New guests, groups and broad grants on each site since the last scan.</p></li>
           <li><h3>Tracks fix deadlines</h3><p>Due dates by severity, with reminders to the owner and then their manager.</p></li>
@@ -190,7 +190,7 @@
         </ul>
       </div>
       <div class="app-frame" role="img" aria-label="Permission changes on the Finance Contracts site since the last scan, with a fix due in 5 days">
-        <div class="app-bar"><i></i><i></i><i></i><span>Changes since last scan</span></div>
+        <div class="app-bar"><i></i><i></i><i></i><span>Sample follow-up view</span></div>
         <div class="app-main" aria-hidden="true">
           <div class="site-line">
             <div><span class="k">Site</span><b>Finance Contracts</b></div>
@@ -216,10 +216,10 @@
   <section class="sec" id="power-platform">
     <div class="wrap split">
       <div>
-        <h2>Power Apps, flows and agents in the same view</h2>
-        <p class="sub">One nightly flow reads the Power Platform inventory with the standard Power Platform for Admins connector. It needs no premium licence.</p>
+        <h2>Planned Power Platform and agent coverage</h2>
+        <p class="sub">The planned inventory uses Power Platform for Admins V2. Microsoft classifies it as a standard connector. The inventory query requires a delegated user connection with a supported role.</p>
         <ul class="ticks">
-          <li>Every app, cloud flow and Copilot Studio or Agent Builder agent</li>
+          <li>Supported apps, cloud flows, Copilot Studio agents and Agent Builder agents</li>
           <li>Owners who have left, and items with a single owner</li>
           <li>Apps and flows unused for 90 days, and flows that keep failing</li>
           <li>Apps shared with the whole organisation, and business apps in the default environment</li>
@@ -227,7 +227,7 @@
         </ul>
       </div>
       <div class="app-frame" role="img" aria-label="Inventory view with an app, a flow and two agents, each with its owner and a finding">
-        <div class="app-bar"><i></i><i></i><i></i><span>Governance Monitor, Power Platform</span></div>
+        <div class="app-bar"><i></i><i></i><i></i><span>Sample Power Platform inventory</span></div>
         <div class="app-main" aria-hidden="true">
           <div class="tiles">
             <div><span class="k">Apps</span><b>186</b></div>
@@ -251,17 +251,17 @@
   <section class="sec" id="reports">
     <div class="wrap split">
       <div>
-        <h2>Reports for management and auditors</h2>
-        <p class="sub">The monitor keeps the history, so you can show progress and prove reviews happened.</p>
+        <h2>First-scan summary and planned reports</h2>
+        <p class="sub">The first scan is planned to produce a scoped summary of findings, evidence and recommended follow-up. The report below illustrates later capabilities.</p>
         <ul class="mini">
-          <li><h3>Sends a monthly management report</h3><p>Score, top risks and overdue fixes as a PDF and an email. No Power BI licence.</p></li>
+          <li><h3>Sends a monthly management report</h3><p>Planned summary of top risks and overdue fixes. Delivery format and licensing depend on the reporting setup.</p></li>
           <li><h3>Keeps a risk trend</h3><p>Tenant and area scores every day, and each site's score every month.</p></li>
           <li><h3>Measures Copilot readiness</h3><p>Your self-check answers next to what the scan measured.</p></li>
-          <li><h3>Keeps review evidence</h3><p>Each month's reviews and fixes saved to a locked library with a retention label.</p></li>
+          <li><h3>Keeps review evidence</h3><p>The proposed design keeps review history in SharePoint. Purview record labels are an optional control with separate licensing and configuration.</p></li>
         </ul>
       </div>
       <div class="app-frame" role="img" aria-label="Monthly report with a tenant score trend rising from 48 to 71 over twelve months, and Copilot readiness of 78 percent answered against 54 percent measured">
-        <div class="app-bar"><i></i><i></i><i></i><span>Monthly governance report</span></div>
+        <div class="app-bar"><i></i><i></i><i></i><span>Illustrative report · Sample data</span></div>
         <div class="app-main" aria-hidden="true">
           <div class="score-row">
             <div><span class="k">Tenant health, 12 months</span><span class="score">71<small>/100</small></span></div>
@@ -281,25 +281,20 @@
     </div>
   </section>
 
-  <!-- Premium governance -->
+  <!-- Capability requirements -->
   <section class="sec" id="premium">
     <div class="wrap">
       <div class="sec-head">
-        <h2>More controls with premium licences</h2>
-        <p>Everything above works on standard Microsoft 365 licences. If your tenant has premium licences, the monitor also uses the governance features that come with them.</p>
+        <h2>Requirements by capability</h2>
+        <p>We confirm the connectors, permissions and licences for your agreed scope before onboarding.</p>
       </div>
-      <div class="compare" role="table" aria-label="What the monitor does on standard and on premium licences">
-        <div class="crow chead" role="row"><span role="columnheader">Feature</span><span role="columnheader">Standard</span><span role="columnheader">Premium</span></div>
-        <div class="crow" role="row"><span role="cell">SharePoint, Power Platform and agent checks, owner reviews, deadlines, exceptions, change tracking, PDF reports and review evidence</span><span role="cell" class="yes">Included</span><span role="cell" class="yes">Included</span></div>
-        <div class="crow" role="row"><span role="cell">Sharing limits, weekly usage insights, solution checker and IP firewall per environment<small>Managed Environments, with Power Apps, Power Automate or Copilot Studio licences</small></span><span role="cell" class="no">Not available</span><span role="cell" class="yes">Included</span></div>
-        <div class="crow" role="row"><span role="cell">Agents built outside Power Platform: Teams, SharePoint, Foundry and others<small>Microsoft Graph agent APIs, with an Agent 365 licence</small></span><span role="cell" class="no">Not available</span><span role="cell" class="yes">Included</span></div>
-        <div class="crow" role="row"><span role="cell">SharePoint Advanced Management oversharing reports<small>With at least one Microsoft 365 Copilot licence in the tenant, or the SharePoint Advanced Management add-on</small></span><span role="cell" class="no">Not available</span><span role="cell" class="yes">Included</span></div>
-        <div class="crow" role="row"><span role="cell">Automatic fixes through Microsoft Graph and history kept in Dataverse<small>Power Automate Premium for the monitor's service account only</small></span><span role="cell" class="no">Not available</span><span role="cell" class="yes">Included</span></div>
-        <div class="crow" role="row"><span role="cell">Who changed a permission, from the Purview audit log<small>An app registration and the premium HTTP connector</small></span><span role="cell" class="no">Not available</span><span role="cell" class="yes">Included</span></div>
-        <div class="crow" role="row"><span role="cell">Management reports in Power BI<small>Power BI Pro or Premium Per User to publish them. Viewers need Pro or PPU too, unless both the reports and their semantic models are stored on Power BI Premium or Fabric F64 or larger capacity, where a free licence can view</small></span><span role="cell" class="no">Not available</span><span role="cell" class="yes">Included</span></div>
-        <div class="crow" role="row"><span role="cell">Fix tickets in ServiceNow or Jira<small>Premium connectors for the service account</small></span><span role="cell" class="no">Not available</span><span role="cell" class="yes">Included</span></div>
+      <div class="compare" role="table" aria-label="Governance Monitor requirements">
+        <div class="crow chead" role="row"><span role="columnheader">Capability</span><span role="columnheader">Stage</span><span role="columnheader">Requirements</span></div>
+        <div class="crow" role="row"><span role="cell">SharePoint findings and owner review</span><span role="cell">Proposed pilot</span><span role="cell">SharePoint Online, Power Automate, a SharePoint admin and approved connections</span></div>
+        <div class="crow" role="row"><span role="cell">Power Platform and agent inventory</span><span role="cell">Planned</span><span role="cell"><a href="https://learn.microsoft.com/en-us/power-platform/admin/power-platform-inventory">Power Platform for Admins V2</a>, delegated user connection and a supported inventory role</span></div>
+        <div class="crow" role="row"><span role="cell">Retention labels that mark evidence as records</span><span role="cell">Optional</span><span role="cell"><a href="https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description">Eligible Microsoft Purview licensing</a> and a configured records policy</span></div>
+        <div class="crow" role="row"><span role="cell">Advanced reporting and automated remediation</span><span role="cell">Planned</span><span role="cell">Licences, connectors and admin consent depend on the integration</span></div>
       </div>
-      <p class="note">In a Managed Environment, everyone who uses its apps and flows needs a premium licence, so the monitor tells you which environments qualify before you switch it on.</p>
     </div>
   </section>
 
@@ -308,12 +303,12 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Your data stays in your tenant</h2>
-        <p>The monitor is a package you install, not a service you sign up for. Nothing leaves Microsoft 365.</p>
+        <p>The proposed pilot stores findings and owner decisions in the customer’s Microsoft 365 tenant.</p>
       </div>
       <ul class="cards three">
         <li class="card"><h3>Results in your SharePoint lists</h3><p>Sites, findings and reviews live on a governance site that you own and control.</p></li>
-        <li class="card"><h3>One protected service account</h3><p>Flows run as one SharePoint Administrator account, with MFA and conditional access.</p></li>
-        <li class="card"><h3>Install in one script</h3><p>A PnP PowerShell script creates the site, lists, pages and flows in about 15 minutes.</p></li>
+        <li class="card"><h3>Approved connections</h3><p>Agree collection and admin action permissions with IT. Review the identities, access scope and applicable tenant policies during onboarding.</p></li>
+        <li class="card"><h3>Installation review</h3><p>We confirm the SPFx deployment, flow connections and validation steps before scheduling setup.</p></li>
       </ul>
     </div>
   </section>
@@ -321,9 +316,10 @@
   <!-- Close -->
   <section class="sec close" id="pilot">
     <div class="wrap">
-      <h2>Pilot places for the first tenants</h2>
-      <p>We are looking for organisations with 200 to 5,000 users to run the monitor while we build it and tell us what is missing.</p>
-      <a class="btn btn-solid btn-lg" href="mailto:vitalijus@opusmeum.net?subject=Governance%20Monitor%20pilot">Request pilot access</a>
+      <h2>Discuss a SharePoint governance pilot</h2>
+      <p>Start with one tenant and an agreed set of sites. Bring a SharePoint administrator and an owner for the pilot. If we use Power Automate connections, we will review them with your Power Platform administrator.</p>
+      <p>After your enquiry, we’ll review your priorities, check prerequisites and agree which findings and owner decisions the first review should capture.</p>
+      <a class="btn btn-solid btn-lg" href="mailto:vitalijus@opusmeum.net?subject=Governance%20Monitor%20pilot%20enquiry&amp;body=Organisation%3A%0D%0AApproximate%20number%20of%20sites%20in%20scope%3A%0D%0APriority%20(ownership%2C%20inactive%20sites%2C%20sharing%20or%20Copilot%20readiness)%3A%0D%0ADesired%20timing%3A%0D%0A">Email a pilot enquiry</a>
     </div>
   </section>
 

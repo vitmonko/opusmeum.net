@@ -1,6 +1,6 @@
 // Governance Monitor page: owner review card loop, pause button, hero score count-up.
 (() => {
-  // Owner review card: Archive is picked, the confirmation shows, then it starts again.
+  // Owner review card: The owner’s recommendation is selected, the confirmation appears, then it starts again.
   const review = document.getElementById('review');
   const pause = document.getElementById('pause');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
