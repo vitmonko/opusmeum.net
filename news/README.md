@@ -58,3 +58,15 @@ python3 tools/build.py
 ```
 
 The finished site is written to `_site/`. A broken post (missing title, wrong file name) stops the build with a message saying which file to fix, and the live site stays as it was.
+
+## Checks before publishing
+
+Every push and pull request runs `tools/test_build.py`, `tools/build.py` and `tools/check_site.py`.
+The site is only deployed when all three pass. Two posts with the same date-free short name in the same
+language (for example `2026-11-01-update.en.md` and `2026-12-01-update.en.md`) stop the build, because
+they would publish to the same address. Translations share a short name across languages, which is fine.
+Run the same checks locally with:
+
+```
+python3 -m unittest discover -s tools -p 'test_*.py' && python3 tools/build.py && python3 tools/check_site.py
+```

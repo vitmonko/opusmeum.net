@@ -125,9 +125,12 @@ def markdown(src):
 
 
 # ---------- posts ----------
-def load_posts():
+def load_posts(folder=None):
+    """Read news/*.md. Two files with the same language and short name would be written to
+    the same URL (one silently replacing the other), so that stops the build."""
     posts = []
-    folder = os.path.join(ROOT, "news")
+    seen = {}
+    folder = folder or os.path.join(ROOT, "news")
     if not os.path.isdir(folder):
         return posts
     for name in sorted(os.listdir(folder)):
@@ -137,6 +140,11 @@ def load_posts():
             continue
         if not m:
             fail(f"news/{name}: name must look like 2026-11-06-my-post.en.md")
+        key = (m.group(3), m.group(2))
+        if key in seen:
+            fail(f"news/{name} and news/{seen[key]} both publish to {BASE[key[0]]}news/{key[1]}/ "
+                 f"(same language and short name). Rename one of them.")
+        seen[key] = name
         text = open(os.path.join(folder, name), encoding="utf-8").read()
         fm = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
         if not fm:
