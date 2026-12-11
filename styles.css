@@ -72,12 +72,24 @@ a { color: inherit; }
 .hero .actions { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; }
 .mark { width: 100%; height: auto; display: block; }
 .mark path { fill: none; stroke: var(--ink); stroke-width: var(--stroke); }
-.hero .mark path { stroke-dasharray: 1; stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .hero .mark .o { stroke-dashoffset: 1; animation: draw 1.1s cubic-bezier(.65,0,.35,1) .15s forwards; }
-  .hero .mark .m { stroke-dashoffset: 1; animation: draw .9s cubic-bezier(.65,0,.35,1) 1.2s forwards; }
-}
-@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Hero workflow example (illustrative, fictional data) */
+.flow { margin: 0; padding: clamp(22px, 2.4vw, 30px); border: 1px solid var(--rule); border-radius: 20px; background: var(--paper); }
+.flow-head { display: flex; flex-direction: column; gap: 4px; padding-bottom: 18px; border-bottom: 1px solid var(--ink); }
+.flow-kicker { color: var(--graphite); font-size: .9rem; font-weight: 500; }
+.flow-title { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+.flow-steps { list-style: none; margin: 0; padding: 0; }
+.flow-step { position: relative; display: grid; grid-template-columns: 40px 1fr auto; gap: 14px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.flow-step:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 58px; bottom: -14px; width: 2px; background: var(--rule); }
+.flow-n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums; position: relative; z-index: 1; }
+.is-done .flow-n { background: var(--ink); color: var(--paper); }
+.is-current .flow-n { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.flow-text { display: flex; flex-direction: column; gap: 3px; padding-top: 2px; }
+.flow-text b { font-weight: 600; font-size: 1.02rem; line-height: 1.3; }
+.flow-text span { color: var(--graphite); font-size: .93rem; line-height: 1.4; }
+.flow-state { margin-top: 8px; padding: 4px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; white-space: nowrap; background: var(--mist); color: #2c3035; }
+.is-current .flow-state { background: var(--ink); color: var(--paper); }
+.flow-note { margin-top: 14px; color: var(--graphite); font-size: .85rem; }
 
 /* Sections */
 section { padding: clamp(72px, 10vw, 128px) 0; }
@@ -246,46 +258,6 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
 .post-cta { margin-top: 64px; padding: 32px; background: var(--mist); border-radius: 12px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
 .post-cta p { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; max-width: 24em; }
 
-/* Copilot readiness promo */
-.promo {
-  position: fixed; right: 24px; bottom: 24px; z-index: 60;
-  width: min(400px, calc(100vw - 32px));
-  display: grid; grid-template-columns: 56px 1fr; gap: 18px;
-  padding: 24px 24px 24px 22px; border-radius: 18px;
-  background: var(--ink); color: var(--paper);
-  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .55);
-  opacity: 0; visibility: hidden; transform: translateY(18px);
-  transition: opacity .35s ease, transform .45s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .45s;
-}
-.promo.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.promo-mark { width: 56px; height: 56px; }
-.promo-text { padding-right: 18px; }
-.promo-title { font-size: 1.2rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
-.promo-body { margin-top: 8px; color: var(--night-muted); font-size: .98rem; line-height: 1.5; }
-.promo-cta {
-  display: inline-flex; margin-top: 18px; padding: 11px 20px; border-radius: 999px;
-  background: var(--paper); color: var(--ink); border: 1.5px solid var(--paper);
-  font-weight: 600; font-size: .95rem; line-height: 1; text-decoration: none;
-  transition: background-color .15s, color .15s;
-}
-.promo-cta:hover { background: var(--ink); color: var(--paper); }
-.promo-cta:focus-visible, .promo-close:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
-.promo-close {
-  position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
-  display: grid; place-items: center; border: 0; border-radius: 50%;
-  background: transparent; color: var(--night-muted); cursor: pointer;
-  transition: background-color .15s, color .15s;
-}
-.promo-close:hover { background: #2b2e33; color: var(--paper); }
-@media (max-width: 520px) {
-  .promo { right: 16px; left: 16px; bottom: 16px; width: auto; grid-template-columns: 44px 1fr; gap: 14px; padding: 20px; }
-  .promo-mark { width: 44px; height: 44px; }
-  .promo-title { font-size: 1.08rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .promo, .promo.is-open { transition: none; transform: none; }
-}
-
 /* Locations */
 .locations .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
 .loc-text h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.08; font-weight: 600; letter-spacing: -0.03em; }
@@ -374,6 +346,10 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
 }
 @media (max-width: 420px) {
   .hero h1 { font-size: 2.2rem; }
+  .flow-step { grid-template-columns: 36px 1fr; }
+  .flow-n { width: 36px; height: 36px; }
+  .flow-step:not(:last-child)::after { left: 17px; top: 54px; }
+  .flow-state { grid-column: 2; justify-self: start; margin-top: 0; }
   .menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .menu-toggle:not([hidden]) { width: 44px; padding: 0; justify-content: center; }
 }
@@ -390,7 +366,6 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
   .brand { font-size: 1.05rem; gap: 10px; }
   .brand svg { width: 40px; }
   .hero .wrap, .contact .wrap, .section-head, .about-body, .service-list li { grid-template-columns: 1fr; }
-  .hero .mark-wrap { order: -1; max-width: 220px; }
   .service-list li { gap: 10px; padding: 26px 0; }
   .news-item { grid-template-columns: 1fr; gap: 14px; padding: 26px 0; }
   .news-meta img { max-width: none; }
