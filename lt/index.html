@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Opus Meum | Power Platform ir DI konsultacijos</title>
-  <meta name="description" content="Opus Meum kuria verslo programėles, automatizavimo sprendimus, ataskaitas ir DI agentus su Microsoft Power Platform, Microsoft 365 ir Azure AI.">
-  <meta property="og:title" content="Opus Meum | Power Platform ir DI konsultacijos">
+  <title>Opus Meum | Microsoft 365 ir Power Platform konsultacijos</title>
+  <meta name="description" content="Microsoft 365 konsultacijos, kurias veda įkūrėjas. SharePoint, Power Platform, Power BI ir Copilot sprendimų architektūra, diegimas ir perdavimas.">
+  <meta property="og:title" content="Opus Meum | Microsoft 365 ir Power Platform konsultacijos">
   <meta property="og:description" content="Kad Microsoft 365 dirbtų taip, kaip dirba jūsų verslas. Įkūrėjo vadovaujamos konsultacijos SharePoint, Power Platform, duomenų analitikos ir Copilot srityse.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="lt_LT">
@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Opus Meum logotipas su užrašu Microsoft 365, Power Platform and AI">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#faf9f5">
   <link rel="canonical" href="https://opusmeum.net/lt/">
   <link rel="alternate" hreflang="en" href="https://opusmeum.net/">
   <link rel="alternate" hreflang="lt" href="https://opusmeum.net/lt/">
@@ -52,11 +52,10 @@
       <nav class="nav" aria-label="Pagrindinis meniu">
         <div class="nav-links" id="site-menu">
           <a href="#services">Paslaugos</a>
-          <a href="#ai">DI</a>
-          <a href="#projects">Projektai</a>
-          <a href="#approach">Darbo eiga</a>
+          <a href="#work">Darbų pavyzdžiai</a>
+          <a href="#projects">Įrankiai</a>
+          <a href="#news">Įžvalgos</a>
           <a href="#about">Apie mus</a>
-          <a href="#news">Naujienos</a>
           <a class="nav-contact" href="#contact">Kontaktai</a>
         </div>
         <a class="btn btn-solid" href="#contact">Kontaktai</a>
@@ -65,6 +64,7 @@
           <a href="/lt/" hreflang="lt" lang="lt" aria-current="true" title="Lietuvių">LT</a>
           <a href="/de/" hreflang="de" lang="de" title="Deutsch">DE</a>
         </div>
+        <noscript><a class="menu-fallback" href="#contact">Kontaktai</a></noscript>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>
           <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Meniu</span>
         </button>
@@ -76,11 +76,12 @@
     <section class="hero" id="top">
       <div class="wrap">
         <div class="hero-copy">
+          <p class="hero-kicker">Nepriklausomos Microsoft 365 konsultacijos</p>
           <h1>Kad Microsoft&nbsp;365 dirbtų taip, kaip dirba jūsų&nbsp;verslas.</h1>
           <p class="lede">Įkūrėjo vadovaujamos konsultacijos SharePoint, Power Platform, duomenų analitikos ir Copilot srityse. Nuo pirmojo prototipo iki perdavimo.</p>
           <div class="actions">
             <a class="btn btn-solid" href="#contact">Aptarti projektą</a>
-            <a class="btn btn-line" href="https://vitmonko.github.io/opusmeum.ai/lt/copilot-readiness/">Patikrinkite pasirengimą Copilot</a>
+            <a class="hero-secondary" href="#work">Peržiūrėti darbų pavyzdžius <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <figure class="flow" aria-labelledby="flow-title">
@@ -89,114 +90,71 @@
             <span class="flow-title" id="flow-title">Prieigos užklausų tvirtinimas</span>
           </figcaption>
           <ol class="flow-steps">
-            <li class="flow-step is-done">
+            <li class="flow-step">
               <span class="flow-n" aria-hidden="true">01</span>
               <span class="flow-text"><b>Užregistruoti užklausą ir kontekstą</b><span>Kam reikia prieigos, prie kokios sistemos ir kodėl</span></span>
-              <span class="flow-state">Atlikta</span>
             </li>
-            <li class="flow-step is-done">
+            <li class="flow-step">
               <span class="flow-n" aria-hidden="true">02</span>
               <span class="flow-text"><b>Nukreipti tinkamam tvirtintojui</b><span>Pirmiausia vadovui, tada sistemos savininkui</span></span>
-              <span class="flow-state">Atlikta</span>
             </li>
-            <li class="flow-step is-current">
+            <li class="flow-step">
               <span class="flow-n" aria-hidden="true">03</span>
               <span class="flow-text"><b>Užfiksuoti sprendimą ir įrodymus</b><span>Kas, kada ir kodėl patvirtino, paruošta auditui</span></span>
-              <span class="flow-state">Vykdoma</span>
             </li>
           </ol>
-          <p class="flow-note">Pavyzdys su išgalvotais duomenimis</p>
+          <p class="flow-note">Pavyzdyje naudojami išgalvoti duomenys.</p>
         </figure>
       </div>
     </section>
 
-    <section class="clients" id="clients" aria-labelledby="clients-title">
+    <section class="work" id="work" aria-labelledby="work-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="clients-title">Patirtis su</h2>
-          <p>Gyvybės mokslų, telekomunikacijų, chemijos, maisto ir programinės įrangos inžinerijos įmonės.</p>
+          <h2 id="work-title">Darbų pavyzdžiai</h2>
+          <p>Trys anonimizuoti pavyzdžiai, kaip projektuojame tvirtinimo, ataskaitų ir valdymo sprendimus.</p>
         </div>
-      </div>
-      <div class="wrap xp-controls">
-        <button class="xp-toggle" type="button" aria-pressed="false" aria-controls="xp-marquee" data-pause="Pristabdyti" data-play="Paleisti" hidden>
-          <span class="xp-toggle-icon" aria-hidden="true"></span><span class="xp-toggle-label">Pristabdyti</span>
-        </button>
-      </div>
-      <div class="xp-marquee" id="xp-marquee">
-        <ul class="xp-track">
-            <li class="xp-card">
-              <span class="xp-top"><span class="xp-tag">Gyvybės mokslai</span><span class="xp-country">Šveicarija</span></span>
-              <span class="xp-name">Lonza</span>
-              <span class="xp-desc">Kūrimo ir gamybos partneris farmacijos ir biotechnologijų pramonei.</span>
-            </li>
-            <li class="xp-card">
-              <span class="xp-top"><span class="xp-tag">Telekomunikacijos</span><span class="xp-country">Šveicarija</span></span>
-              <span class="xp-name">Swisscom</span>
-              <span class="xp-desc">Didžiausias Šveicarijos telekomunikacijų paslaugų teikėjas, verslui teikiantis ir IT bei debesijos paslaugas.</span>
-            </li>
-            <li class="xp-card">
-              <span class="xp-top"><span class="xp-tag">Gyvybės mokslai</span><span class="xp-country">Šveicarija</span></span>
-              <span class="xp-name">Bachem</span>
-              <span class="xp-desc">Kuria ir gamina peptidus bei oligonukleotidus farmacijos ir biotechnologijų įmonėms.</span>
-            </li>
-            <li class="xp-card">
-              <span class="xp-top"><span class="xp-tag">Specialioji chemija</span><span class="xp-country">Šveicarija</span></span>
-              <span class="xp-name">Arxada</span>
-              <span class="xp-desc">Specialiosios chemijos įmonė, daugiausia dėmesio skirianti mikroorganizmų kontrolei.</span>
-            </li>
-            <li class="xp-card">
-              <span class="xp-top"><span class="xp-tag">Programinės įrangos inžinerija</span><span class="xp-country">Šveicarija</span></span>
-              <span class="xp-name">ERNI Consulting</span>
-              <span class="xp-desc">Šveicarijos programinės įrangos inžinerijos ir skaitmeninių konsultacijų įmonė, įkurta 1994 m.</span>
-            </li>
-            <li class="xp-card">
-              <span class="xp-top"><span class="xp-tag">Maistas</span><span class="xp-country">Šveicarija</span></span>
-              <span class="xp-name">Aryzta</span>
-              <span class="xp-desc">Kepinių grupė, tiekianti produktus parduotuvių kepyklėlėms visoje Europoje.</span>
-            </li>
-            <li class="xp-card">
-              <span class="xp-top"><span class="xp-tag">Biofarmacija</span><span class="xp-country">Nyderlandai</span></span>
-              <span class="xp-name">Pharvaris</span>
-              <span class="xp-desc">Biofarmacijos įmonė, kurianti paveldimos angioedemos gydymo būdus.</span>
-            </li>
-        </ul>
-        <ul class="xp-track xp-track-dup" aria-hidden="true">
-            <li class="xp-card">
-              <span class="xp-top"><span class="xp-tag">Gyvybės mokslai</span><span class="xp-country">Šveicarija</span></span>
-              <span class="xp-name">Lonza</span>
-              <span class="xp-desc">Kūrimo ir gamybos partneris farmacijos ir biotechnologijų pramonei.</span>
-            </li>
-            <li class="xp-card">
-              <span class="xp-top"><span class="xp-tag">Telekomunikacijos</span><span class="xp-country">Šveicarija</span></span>
-              <span class="xp-name">Swisscom</span>
-              <span class="xp-desc">Didžiausias Šveicarijos telekomunikacijų paslaugų teikėjas, verslui teikiantis ir IT bei debesijos paslaugas.</span>
-            </li>
-            <li class="xp-card">
-              <span class="xp-top"><span class="xp-tag">Gyvybės mokslai</span><span class="xp-country">Šveicarija</span></span>
-              <span class="xp-name">Bachem</span>
-              <span class="xp-desc">Kuria ir gamina peptidus bei oligonukleotidus farmacijos ir biotechnologijų įmonėms.</span>
-            </li>
-            <li class="xp-card">
-              <span class="xp-top"><span class="xp-tag">Specialioji chemija</span><span class="xp-country">Šveicarija</span></span>
-              <span class="xp-name">Arxada</span>
-              <span class="xp-desc">Specialiosios chemijos įmonė, daugiausia dėmesio skirianti mikroorganizmų kontrolei.</span>
-            </li>
-            <li class="xp-card">
-              <span class="xp-top"><span class="xp-tag">Programinės įrangos inžinerija</span><span class="xp-country">Šveicarija</span></span>
-              <span class="xp-name">ERNI Consulting</span>
-              <span class="xp-desc">Šveicarijos programinės įrangos inžinerijos ir skaitmeninių konsultacijų įmonė, įkurta 1994 m.</span>
-            </li>
-            <li class="xp-card">
-              <span class="xp-top"><span class="xp-tag">Maistas</span><span class="xp-country">Šveicarija</span></span>
-              <span class="xp-name">Aryzta</span>
-              <span class="xp-desc">Kepinių grupė, tiekianti produktus parduotuvių kepyklėlėms visoje Europoje.</span>
-            </li>
-            <li class="xp-card">
-              <span class="xp-top"><span class="xp-tag">Biofarmacija</span><span class="xp-country">Nyderlandai</span></span>
-              <span class="xp-name">Pharvaris</span>
-              <span class="xp-desc">Biofarmacijos įmonė, kurianti paveldimos angioedemos gydymo būdus.</span>
-            </li>
-        </ul>
+        <div class="work-grid">
+          <article class="work-card">
+            <h3>Prieigos prašymų tvirtinimas</h3>
+            <p>IT komanda vienoje vietoje mato, kas prašė prieigos, kas ją patvirtino ir kodėl.</p>
+            <details class="work-details" name="work-examples">
+              <summary>Peržiūrėti sprendimą<span class="sr-only"> — Prieigos prašymų tvirtinimas</span></summary>
+              <ol>
+                <li>Viename prašyme nurodoma sistema, prieigos pagrindimas ir apimtis.</li>
+                <li>Prašymas siunčiamas vadovui ir sistemos savininkui. Prireikus jį gali peržiūrėti pavaduojantis asmuo.</li>
+                <li>Sprendimas, jo laikas ir susijusi informacija saugomi kartu, kad juos būtų lengva peržiūrėti.</li>
+              </ol>
+              <a href="mailto:vitalijus@opusmeum.net?subject=Opus%20Meum%20projekto%20u%C5%BEklausa%20%E2%80%93%20Prieigos%20pra%C5%A1ym%C5%B3%20tvirtinimas">Aptarti panašų projektą</a>
+            </details>
+          </article>
+          <article class="work-card">
+            <h3>Pirkimų prognozavimas</h3>
+            <p>Kiekiai, kainos ir valiutų kursai sujungiami į vieną ataskaitų modelį.</p>
+            <details class="work-details" name="work-examples">
+              <summary>Peržiūrėti sprendimą<span class="sr-only"> — Pirkimų prognozavimas</span></summary>
+              <ol>
+                <li>Pirkimų komandos pildo standartizuotus mėnesio šablonus.</li>
+                <li>Duomenys tikrinami, sumos perskaičiuojamos, o kiekvieno ciklo prognozė išsaugoma.</li>
+                <li>Power BI leidžia palyginti laikotarpius ir atsekti pokyčius iki pradinių duomenų.</li>
+              </ol>
+              <a href="mailto:vitalijus@opusmeum.net?subject=Opus%20Meum%20projekto%20u%C5%BEklausa%20%E2%80%93%20Pirkim%C5%B3%20prognozavimas">Aptarti panašų projektą</a>
+            </details>
+          </article>
+          <article class="work-card">
+            <h3>SharePoint intraneto valdymas</h3>
+            <p>Svetainių savininkai turi aiškią turinio publikavimo ir prieigų priežiūros tvarką.</p>
+            <details class="work-details" name="work-examples">
+              <summary>Peržiūrėti sprendimą<span class="sr-only"> — SharePoint intraneto valdymas</span></summary>
+              <ol>
+                <li>Svetainių struktūra, navigacija ir teisės atitinka tai, kaip žmonės ieško turinio ir kas už jį atsako.</li>
+                <li>Redaktoriai gauna daugkartinio naudojimo šablonus ir aiškią publikavimo eigą.</li>
+                <li>Perduodamos savininkų atsakomybės, peržiūros užduotys ir praktiniai mokymai redaktoriams.</li>
+              </ol>
+              <a href="mailto:vitalijus@opusmeum.net?subject=Opus%20Meum%20projekto%20u%C5%BEklausa%20%E2%80%93%20SharePoint%20intraneto%20valdymas">Aptarti panašų projektą</a>
+            </details>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -231,7 +189,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>DI, kuris veikia jūsų procesuose</h2>
-          <p>Dirbtinį intelektą diegiame ten, kur jis iš tikrųjų sumažina darbo. Naudojame Microsoft DI įrankius, todėl jūsų duomenys lieka jūsų Microsoft 365 aplinkoje ir jiems galioja jau taikomos saugumo bei atitikties taisyklės.</p>
+          <p>Diegiame Microsoft DI į konkrečius procesus. Prieš paleidimą įvertiname duomenų prieigą, licencijas ir peržiūros reikalavimus.</p>
         </div>
         <div class="ai-grid">
           <div class="ai-item">
@@ -256,18 +214,18 @@
           </div>
           <div class="ai-item">
             <h3>Valdysena ir saugumas</h3>
-            <p>Aplinkų strategija, duomenų praradimo prevencijos politikos, jautrumo žymos ir naudojimo gairės, kad DI pasiektų tik tuos duomenis, kuriuos konkretus žmogus turi teisę matyti.</p>
+            <p>Pagal kiekvieną naudojimo atvejį peržiūrime teises, aplinkas, duomenų praradimo prevencijos strategijas ir jautrumo žymas.</p>
           </div>
         </div>
-        <p class="ai-note">Nežinote, kur pritaikyti DI? Pradėkite nuo vieno per ilgai trunkančio proceso. Atvirai pasakysime, ar padės DI, ar užteks paprasto srauto.</p>
+        <p class="ai-note">Pirmiausia peržiūrime procesą, duomenis ir sprendimus, kuriems reikalinga žmogaus priežiūra.</p>
       </div>
     </section>
 
     <section class="projects" id="projects">
       <div class="wrap">
         <div class="section-head">
-          <h2>Vykdomi projektai</h2>
-          <p>Produktai, kuriuos kuriame remdamiesi savo konsultavimo darbu. Kiekvienas veikia jūsų pačių Microsoft 365 aplinkoje.</p>
+          <h2>Įrankiai</h2>
+          <p>Įvertinkite pasirengimą Copilot arba sužinokite, kaip peržiūrėti Microsoft 365 išteklių savininkus ir bendrinimo nustatymus.</p>
         </div>
         <article class="project">
           <div class="project-meta">
@@ -285,6 +243,15 @@
             <div class="project-actions">
               <a class="btn btn-solid" href="/projects/governance-monitor/">Daugiau apie Governance Monitor (anglų k.)</a>
               <a class="btn btn-line" href="mailto:vitalijus@opusmeum.net?subject=Governance%20Monitor%20pilot">Prašyti bandomosios prieigos</a>
+            </div>
+          </div>
+        </article>
+        <article class="project readiness">
+          <h3>Pasirengimo Copilot vertinimas</h3>
+          <div class="project-body">
+            <p>Peržiūrėkite teises, turinį ir atsakomybes. Sužinokite, ką verta sutvarkyti prieš bandomąjį Copilot diegimą.</p>
+            <div class="project-actions">
+              <a class="btn btn-line" href="https://vitmonko.github.io/opusmeum.ai/lt/copilot-readiness/">Pradėti vertinimą</a>
             </div>
           </div>
         </article>
@@ -322,11 +289,11 @@
       <div class="wrap about-body">
         <div>
           <h2>Apie Opus Meum</h2>
-          <p class="name">Lotyniškai &bdquo;mano darbas&ldquo;.</p>
+          <p class="name"><strong>Vitalijus Monko</strong><br>Įkūrėjas ir Microsoft sprendimų architektas</p>
         </div>
         <div class="text">
-          <p>Esame konsultacijų įmonė, dirbanti su viena ekosistema: Microsoft Power Platform, Microsoft 365 ir Azure AI. Todėl žinome, kur yra platformos ribos, kiek kainuoja kiekvieno sprendimo licencijos ir kada geriau rinktis kitą įrankį.</p>
-          <p>Derindami verslo analizę ir praktinį programavimą užtikriname, kad sprendimą kuria tas pats žmogus, kuris supranta jūsų procesą. Nesvarbu, ar kuriate pirmą programėlę, ar plečiate platformą visai organizacijai, tikslas tas pats: sprendimas, kurį jūsų komanda naudoja kasdien ir gali prižiūrėti be mūsų.</p>
+          <p>Vitalijus Monko vadovauja Opus Meum konsultacijoms nuo poreikių analizės ir architektūros iki įgyvendinimo.</p>
+          <p>Su verslo ir IT komandomis iš anksto suderiname apimtį, teises ir licencijas. Kartu perduodame dokumentaciją ir žinias, kurių reikia komandai savarankiškai prižiūrėti sprendimą.</p>
           <ul class="stack" aria-label="Technologijos, su kuriomis dirbame">
             <li>Power Apps</li><li>Power Automate</li><li>Power BI</li><li>SharePoint</li><li>Dataverse</li><li>Copilot Studio</li><li>AI Builder</li><li>Azure OpenAI</li><li>Microsoft Teams</li>
           </ul>
@@ -334,38 +301,29 @@
       </div>
     </section>
 
+    <section class="clients" id="clients" aria-labelledby="clients-title">
+      <div class="wrap">
+        <h2 id="clients-title">Įkūrėjo patirtis įvairiuose sektoriuose</h2>
+        <p>Organizacijos, kuriose įkūrėjas dirbo arba prisidėjo prie sprendimų įgyvendinimo.</p>
+        <ul class="client-names">
+          <li>Lonza</li><li>Swisscom</li><li>Bachem</li><li>Arxada</li><li>ERNI Consulting</li><li>Aryzta</li><li>Pharvaris</li>
+        </ul>
+      </div>
+    </section>
+
     <!-- news:section:start -->
     <section class="news" id="news">
       <div class="wrap">
         <div class="section-head">
-          <h2>Naujienos</h2>
-          <p>Pastabos iš mūsų projektų apie Power Platform, Copilot ir DI valdyseną.</p>
+          <h2>Įžvalgos</h2>
+          <p>Praktinės įžvalgos apie Power Platform, Copilot ir Microsoft 365 valdymą.</p>
         </div>
         <!-- news:latest -->
-        <p class="news-more"><a class="btn btn-line" href="/lt/news/">Visos naujienos</a></p>
+        <p class="news-more"><a class="btn btn-line" href="/lt/news/">Visos įžvalgos</a></p>
       </div>
     </section>
     <!-- news:section:end -->
 
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <div>
-          <h2>Papasakokite, kas lėtina jūsų komandą.</h2>
-          <p>Keliais sakiniais aprašykite procesą. Atsakysime keliais klausimais arba pasiūlysime, ką daryti toliau.</p>
-        </div>
-        <div class="contact-card">
-          <a class="email-card" href="mailto:vitalijus@opusmeum.net?subject=Konsultacijos%20u%C5%BEklausa">
-            <svg class="email-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="3" y="7" width="26" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4.5 9.5 16 18l11.5-8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
-            <span class="email-label">Parašykite mums</span>
-            <span class="email-address">vitalijus@opusmeum.net</span>
-          </a>
-          <div class="contact-extra">
-            <button class="btn btn-line copy-email" type="button" data-email="vitalijus@opusmeum.net" data-done="El. pašto adresas nukopijuotas" aria-live="polite">Kopijuoti el. pašto adresą</button>
-            <a class="social" href="https://www.linkedin.com/company/opus-meum/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-          </div>
-        </div>
-      </div>
-    </section>
     <section class="locations" id="locations" aria-labelledby="locations-title">
       <div class="wrap">
         <div class="loc-text">
@@ -402,6 +360,31 @@
         </figure>
       </div>
     </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div>
+          <h2>Papasakokite, kas lėtina jūsų komandą.</h2>
+          <p>Keliais sakiniais aprašykite procesą. Atsakysime keliais klausimais arba pasiūlysime, ką daryti toliau.</p>
+        </div>
+        <div class="contact-card">
+          <a class="email-card" href="mailto:vitalijus@opusmeum.net?subject=Konsultacijos%20u%C5%BEklausa">
+            <svg class="email-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="3" y="7" width="26" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M4.5 9.5 16 18l11.5-8.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+            <span class="email-label">Parašykite mums</span>
+            <span class="email-address">vitalijus@opusmeum.net</span>
+          </a>
+          <div class="contact-extra">
+            <button hidden class="btn btn-line copy-email" type="button" data-email="vitalijus@opusmeum.net" data-done="El. pašto adresas nukopijuotas" data-failed="Nepavyko nukopijuoti adreso" aria-live="polite">Kopijuoti el. pašto adresą</button>
+            <a class="social" href="https://www.linkedin.com/company/opus-meum/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          </div>
+          <details class="brief">
+            <summary>Trumpai aprašykite projektą</summary>
+            <p>Atverkite laiško juodraštį su keliais klausimais apie jūsų projektą.</p>
+            <a href="mailto:vitalijus@opusmeum.net?subject=Opus%20Meum%20projekto%20u%C5%BEklausa&amp;body=Organizacija%3A%0D%0A%0D%0AProcesas%20arba%20problema%3A%0D%0A%0D%0ADabar%20naudojami%20Microsoft%20%C4%AFrankiai%20ar%20sistemos%3A%0D%0A%0D%0APageidaujamas%20rezultatas%20ir%20terminas%3A">Atverti laiško juodraštį</a>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -423,8 +406,8 @@
         </a>
         <nav class="foot-links" aria-label="Poraštė">
           <a href="#services">Paslaugos</a>
-          <a href="#ai">DI</a>
-          <a href="#news">Naujienos</a>
+          <a href="#work">Darbų pavyzdžiai</a>
+          <a href="#news">Įžvalgos</a>
           <a href="#contact">Kontaktai</a>
           <a class="foot-icon" href="https://www.linkedin.com/company/opus-meum/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
         </nav>

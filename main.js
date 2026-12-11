@@ -2,18 +2,20 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 // "Copy email address" button: handy for people who write from webmail.
 const copyButton = document.querySelector('.copy-email');
-if (copyButton) {
-  if (navigator.clipboard) {
-    const label = copyButton.textContent;
-    copyButton.addEventListener('click', () => {
-      navigator.clipboard.writeText(copyButton.dataset.email).then(() => {
-        copyButton.textContent = copyButton.dataset.done;
-        setTimeout(() => { copyButton.textContent = label; }, 2500);
-      });
-    });
-  } else {
-    copyButton.hidden = true;
-  }
+if (copyButton && navigator.clipboard) {
+  copyButton.hidden = false;
+  const label = copyButton.textContent;
+  let resetLabel;
+  copyButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copyButton.dataset.email);
+      copyButton.textContent = copyButton.dataset.done;
+    } catch {
+      copyButton.textContent = copyButton.dataset.failed;
+    }
+    clearTimeout(resetLabel);
+    resetLabel = setTimeout(() => { copyButton.textContent = label; }, 2500);
+  });
 }
 
 // Locations: local time in each office, refreshed every 30 seconds.
@@ -52,19 +54,4 @@ if (copyButton) {
   });
   document.addEventListener('click', (e) => { if (!header.contains(e.target)) setOpen(false); });
   window.matchMedia('(min-width: 1101px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
-})();
-
-// Pause/Play for the client cards carousel (moving content needs a pause control, WCAG 2.2.2).
-(() => {
-  const button = document.querySelector('.xp-toggle');
-  const marquee = document.getElementById('xp-marquee');
-  if (!button || !marquee) return;
-  button.hidden = false;
-  const label = button.querySelector('.xp-toggle-label');
-  button.addEventListener('click', () => {
-    const paused = button.getAttribute('aria-pressed') !== 'true';
-    button.setAttribute('aria-pressed', String(paused));
-    marquee.classList.toggle('is-paused', paused);
-    label.textContent = paused ? button.dataset.play : button.dataset.pause;
-  });
 })();
