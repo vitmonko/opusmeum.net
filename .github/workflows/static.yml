@@ -29,7 +29,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.ref || github.sha }}
+          # Full history only for a rollback run, so a short commit id, tag or branch can be resolved.
+          fetch-depth: ${{ inputs.ref && '0' || '1' }}
+      - name: Switch to the requested revision (rollback runs only)
+        if: inputs.ref != ''
+        env:
+          TARGET: ${{ inputs.ref }}
+        run: git checkout --detach "$TARGET^{commit}"
       - name: Show the revision being built
         run: git log -1 --format='%H %s'
       - name: Regression tests for the build script
