@@ -298,6 +298,9 @@ section { padding: clamp(52px, 7vw, 96px) 0; }
 @media (max-width: 420px) {
   .site-header .brand { gap: 6px; font-size: .95rem; }
   .site-header .brand svg { width: 30px; }
+}
+/* Below 360px three 44px language links do not fit beside the brand and Menu button; 32x44 still exceeds WCAG 2.5.8 (24px). */
+@media (max-width: 359px) {
   .site-header .nav .lang a { min-width: 32px; }
 }
 /* Six section links plus Contact and the language switcher need about 1100px in Lithuanian. */
@@ -334,7 +337,7 @@ section { padding: clamp(52px, 7vw, 96px) 0; }
   .menu-toggle[aria-expanded="true"] .menu-icon::after { transform: translateY(-5px) rotate(-45deg); }
   /* Touch-sized targets (44px) in the header. */
   .nav .btn, .nav .lang a { min-height: 44px; display: inline-flex; align-items: center; }
-  .nav .lang a { min-width: 40px; justify-content: center; }
+  .nav .lang a { min-width: 44px; justify-content: center; }
   .brand { min-height: 44px; }
 }
 @media (max-width: 760px) {
