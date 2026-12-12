@@ -2,6 +2,8 @@
 # - Pull requests: build and check only (the result shows on the PR).
 # - Pushes to main: build and check, then deploy exactly that build. A failed check stops the deploy,
 #   so the live site keeps the last good version.
+# - Rollback: Actions > "Deploy static content to Pages" > Run workflow, and enter a known-good
+#   commit in "ref". That commit is built, checked and deployed. The next push to main deploys main again.
 name: Deploy static content to Pages
 
 on:
@@ -9,8 +11,13 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
-  # Allows you to run this workflow manually from the Actions tab
+  # Run manually from the Actions tab; give a commit to roll the live site back to it.
   workflow_dispatch:
+    inputs:
+      ref:
+        description: "Commit, tag or branch to deploy (empty = latest main). Use a known-good commit to roll back."
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -21,11 +28,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - name: Show the revision being built
+        run: git log -1 --format='%H %s'
       - name: Regression tests for the build script
         run: python3 -m unittest discover -s tools -p 'test_*.py' -v
       - name: Build site (news posts, feeds, sitemap)
         run: python3 tools/build.py
-      - name: Check links, anchors, canonicals, language alternates, sitemap and XML
+      - name: Check links, anchors, canonicals, language alternates, page basics, structured data, sitemap and XML
         run: python3 tools/check_site.py
       - name: Upload the checked build
         uses: actions/upload-pages-artifact@v3

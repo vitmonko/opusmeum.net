@@ -4,9 +4,12 @@
 
 Fails (exit code 1) on: missing local files or assets, links to #fragments that do not
 exist, duplicate or broken sitemap entries, XML that does not parse, canonical URLs that
-do not point at the page itself, and language alternates (hreflang) that do not point back.
+do not point at the page itself, language alternates (hreflang) that do not point back, and
+page basics: <html lang>, a title and meta description (titles unique across indexable pages),
+exactly one <h1>, alt text on every image, and JSON-LD structured data that parses.
 Standard library only.
 """
+import json
 import os
 import re
 import sys
@@ -24,9 +27,37 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.ids, self.refs, self.canonical, self.alternates = set(), [], None, {}
+        self.lang = self.description = self.robots = None
+        self.title, self.h1, self.imgs_no_alt, self.jsonld = "", 0, [], []
+        self._in = None
+
+    def handle_endtag(self, tag):
+        if tag in ("title", "script"):
+            self._in = None
+
+    def handle_data(self, data):
+        if self._in == "title":
+            self.title += data
+        elif self._in == "ld":
+            self.jsonld[-1] += data
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "html":
+            self.lang = a.get("lang")
+        elif tag == "title":
+            self._in = "title"
+        elif tag == "h1":
+            self.h1 += 1
+        elif tag == "img" and a.get("alt") is None:
+            self.imgs_no_alt.append(a.get("src"))
+        elif tag == "script" and a.get("type") == "application/ld+json":
+            self._in = "ld"
+            self.jsonld.append("")
+        elif tag == "meta" and a.get("name") == "description":
+            self.description = (a.get("content") or "").strip()
+        elif tag == "meta" and a.get("name") == "robots":
+            self.robots = a.get("content") or ""
         for key in ("id", "name"):
             if a.get(key) and (key == "id" or tag == "a"):
                 self.ids.add(a[key])
@@ -109,6 +140,29 @@ def main():
                     errors.append(f"{url}: hreflang {lang} points to missing page {href}")
                 elif page.canonical not in other.alternates.values():
                     errors.append(f"{url}: hreflang {lang} page {href} does not link back")
+
+    titles = {}
+    for url, page in sorted(pages.items()):
+        if not page.lang:
+            errors.append(f"{url}: <html> has no lang attribute")
+        if not page.title.strip():
+            errors.append(f"{url}: missing <title>")
+        if not page.description:
+            errors.append(f"{url}: missing meta description")
+        if page.h1 != 1:
+            errors.append(f"{url}: has {page.h1} <h1> elements, expected exactly 1")
+        for src in page.imgs_no_alt:
+            errors.append(f"{url}: image {src} has no alt attribute (use alt=\"\" if decorative)")
+        for block in page.jsonld:
+            try:
+                json.loads(block)
+            except ValueError as e:
+                errors.append(f"{url}: JSON-LD does not parse ({e})")
+        if "noindex" not in (page.robots or "") and page.title.strip():
+            titles.setdefault(page.title.strip(), []).append(url)
+    for title, urls in titles.items():
+        if len(urls) > 1:
+            errors.append(f"same <title> \"{title}\" on {', '.join(urls)}")
 
     for folder, _, files in os.walk(OUT):
         for name in files:
