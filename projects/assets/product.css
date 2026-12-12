@@ -98,11 +98,11 @@ html { scroll-behavior: auto; }
 .tfacts li { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--rule); font-size: 1rem; }
 .tfacts span { color: var(--graphite); }
 .tbtns { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
-.tb { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 999px; font-weight: 600; font-size: .95rem; transition: background-color .3s, color .3s, opacity .3s; }
+.tb { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 999px; font-weight: 600; font-size: .95rem; transition: background-color .3s, color .3s, border-color .3s, opacity .3s; }
 .tdone { margin-top: 14px; min-height: 1.6em; font-weight: 600; opacity: 0; transition: opacity .3s; }
 .review[data-state="pick"] .tb[data-step="archive"],
 .review[data-state="done"] .tb[data-step="archive"] { background: var(--ink); color: var(--paper); }
-.review[data-state="done"] .tb:not([data-step="archive"]) { opacity: .35; }
+.review[data-state="done"] .tb:not([data-step="archive"]) { color: var(--graphite); border-color: var(--rule); }
 .review[data-state="done"] .tdone { opacity: 1; }
 .pause { justify-self: end; min-height: 44px; font-size: .95rem; }
 
