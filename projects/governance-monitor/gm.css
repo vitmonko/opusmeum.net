@@ -32,3 +32,8 @@
   #premium .crow { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   #premium .crow > span:first-child { grid-column: 1 / -1; }
 }
+
+/* With the wordmark hidden on phones the logo link is icon-only: keep it a 44px touch target. */
+@media (max-width: 400px) {
+  .brand { min-width: 44px; justify-content: center; }
+}
