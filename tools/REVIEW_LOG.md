@@ -21,6 +21,7 @@ Each run: read this first, do not repeat or reverse what is recorded here, ship 
 Baseline (main b646348): unit tests OK, build 54 posts, check_site OK (62 pages). Axe WCAG 2.2 AA (after 2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, newest post, /projects/governance-monitor/, /404.html at 320/390/768/1024/1440: 0 violations except Governance Monitor colour-contrast x2 at every width. No overflow, no external requests, no console/CSP errors, hero actions visible. Drive docs unchanged since the 12:15 entry.
 Finding: in the owner-review card's "done" state the unselected chips ("Keep", "Review sharing") were dimmed with opacity .35 (~2.4:1 contrast, fails 1.4.3). With prefers-reduced-motion the card stays in "done", so the failure was permanent for those users (the 12:15 note called it a transient fade; it is not).
 Decision: fix it (accessibility failure, no owner input). Unselected chips now use --graphite text and --rule border instead of opacity; selected chip stays black. After: axe 0 on all pages/widths; reduced-motion run 0 in states done/pick/idle (before: done = 2 violations).
+Shipped: PR #9, merge commit f323585; validate and deploy on main succeeded.
 Next candidates: phone language switcher links EN/LT/DE are 32x44 px and the Governance Monitor header logo link 40x44 px (meet WCAG 2.5.8 24 px, below the site's 44 px phone target).
 
 ## 2026-12-12 12:15 (Europe/Vilnius) - review session
