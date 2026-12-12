@@ -367,3 +367,10 @@ section { padding: clamp(52px, 7vw, 96px) 0; }
   .project-actions .btn { width: 100%; text-align: center; }
   .ai-grid { gap: 40px; }
 }
+
+/* 404 page */
+.not-found { padding-bottom: clamp(64px, 10vw, 120px); }
+.not-found .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.page-head .not-found-code { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.12em; color: var(--graphite); margin: 0 0 12px; }
+.not-found-langs { list-style: none; margin: 40px 0 0; padding: 24px 0 0; border-top: 1px solid var(--rule); color: var(--graphite); display: grid; gap: 8px; }
+.not-found-langs a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
