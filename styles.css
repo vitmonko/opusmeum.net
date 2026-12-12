@@ -121,7 +121,7 @@ section { padding: clamp(52px, 7vw, 96px) 0; }
 .work-details { margin-top: 14px; border-top: 1px solid var(--rule); }
 .work-details ol { padding-left: 1.25em; }
 .work-details li + li { margin-top: .6em; }
-.work-details a, .brief a { font-size: 1rem; font-weight: 700; text-underline-offset: .2em; }
+.work-details a, .brief a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; font-weight: 700; text-underline-offset: .2em; }
 .work-details summary, .brief summary { padding: 10px 0; cursor: pointer; font-size: 1rem; font-weight: 700; }
 .work-details summary:hover, .brief summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -286,13 +286,13 @@ section { padding: clamp(52px, 7vw, 96px) 0; }
 .site-footer .top { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
 .site-footer .brand svg { width: 38px; }
 .site-footer small { display: block; margin-top: 28px; color: var(--graphite); font-size: .85rem; line-height: 1.5; max-width: 60em; }
-.social { display: inline-flex; color: var(--ink); transition: opacity .15s; }
+.social { display: inline-flex; color: var(--ink); transition: opacity .15s; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
 .social svg { width: 32px; height: 32px; display: block; }
 .social:hover { opacity: .65; }
 .foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
-.foot-links .foot-icon { display: inline-flex; }
+.foot-links .foot-icon { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: -12px; }
 .foot-icon svg { width: 20px; height: 20px; display: block; }
-.foot-links a { color: var(--graphite); text-decoration: none; font-size: 1rem; }
+.foot-links a { color: var(--graphite); text-decoration: none; font-size: 1rem; display: inline-flex; align-items: center; min-height: 44px; }
 .foot-links a:hover { color: var(--ink); }
 
 @media (max-width: 420px) {
