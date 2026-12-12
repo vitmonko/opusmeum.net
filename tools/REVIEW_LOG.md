@@ -23,5 +23,6 @@ Note: axe reports colour-contrast on the Governance Monitor page if run within ~
 Shipped:
 - 404.html: GitHub Pages served its generic 404 for unknown paths. New branded page (noindex) with links home, to insights and contact, plus LT/DE lines.
 - tools/check_site.py now also fails on: missing <html lang>, title or meta description; titles duplicated across indexable pages; not exactly one <h1>; <img> without alt; JSON-LD that does not parse. Each verified by planting the fault.
-- Rollback: workflow_dispatch input "ref" builds, checks and deploys a given commit. Next push to main deploys main again.
+- Rollback: workflow_dispatch input "ref" builds, checks and deploys a given commit (short id, tag or branch). Next push to main deploys main again. PR #7, fixed in PR #8 (first test failed at checkout on a short id; nothing was deployed). Tested: deployed ae25188, then restored bf38697 - both runs green.
+- How to roll back: GitHub > Actions > "Deploy static content to Pages" > Run workflow > ref = last good commit. Or via API: POST actions/workflows/static.yml/dispatches with ref=main and inputs[ref]=<commit>.
 Ideas not yet done: axe accessibility job in CI (needs a browser on the runner); Organization/ProfessionalService JSON-LD enrichment (founder, locations) - only with facts already on the site.
