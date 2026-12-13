@@ -6,7 +6,8 @@ Fails (exit code 1) on: missing local files or assets, links to #fragments that 
 exist, duplicate or broken sitemap entries, XML that does not parse, canonical URLs that
 do not point at the page itself, language alternates (hreflang) that do not point back, and
 page basics: <html lang>, a title and meta description (titles unique across indexable pages),
-exactly one <h1>, alt text on every image, and JSON-LD structured data that parses.
+exactly one <h1>, alt text on every image, JSON-LD structured data that parses, and an
+og:image social preview on every indexable page.
 Standard library only.
 """
 import json
@@ -27,7 +28,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.ids, self.refs, self.canonical, self.alternates = set(), [], None, {}
-        self.lang = self.description = self.robots = None
+        self.lang = self.description = self.robots = self.og_image = None
         self.title, self.h1, self.imgs_no_alt, self.jsonld = "", 0, [], []
         self._in = None
 
@@ -66,6 +67,7 @@ class Page(HTMLParser):
         if tag == "link" and a.get("rel") == "alternate" and a.get("hreflang"):
             self.alternates[a["hreflang"]] = a.get("href")
         if tag == "meta" and a.get("property") == "og:image":
+            self.og_image = a.get("content")
             self.refs.append(a.get("content"))
         for key in ("href", "src"):
             if a.get(key) and not (tag == "link" and a.get("rel") in ("preconnect", "dns-prefetch")):
@@ -158,6 +160,8 @@ def main():
                 json.loads(block)
             except ValueError as e:
                 errors.append(f"{url}: JSON-LD does not parse ({e})")
+        if "noindex" not in (page.robots or "") and page.canonical and not page.og_image:
+            errors.append(f"{url}: indexable page has no og:image social preview")
         if "noindex" not in (page.robots or "") and page.title.strip():
             titles.setdefault(page.title.strip(), []).append(url)
     for title, urls in titles.items():

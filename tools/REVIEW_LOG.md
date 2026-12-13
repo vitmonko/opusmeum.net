@@ -17,6 +17,12 @@ Each run: read this first, do not repeat or reverse what is recorded here, ship 
 - Governance Monitor: tenant pilot verification and architecture sign-off; opusmeum.ai copy still has older wording.
 - Confirm the github-pages environment only accepts deployments from main (not readable through the API proxy).
 
+## 2026-12-13 03:10 (Europe/Vilnius) - scheduled review
+Baseline (main bf8bd6d, PR #10 deployed): unit tests OK, build 54 posts, check_site OK (62 pages). Axe WCAG 2.2 AA (2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, newest post, /projects/governance-monitor/, /404.html at 320/390/768/1024/1440: 0 violations. No overflow, no external requests, no console/CSP errors; phone targets >= 44 px except the known 32x44 language links at 320 px. Drive: changelog and roadmap updated 12 Dec 22:26 only to record PR #10.
+Finding: the three insights archives (/news/, /lt/news/, /de/news/) had no og:image or twitter:card, so links shared on LinkedIn/Teams showed no preview image (every other indexable page has one).
+Decision: fix it (metadata gap, no owner input). build.py shell() now adds the site share image (images/share.png, 1200x630) with the localised alt text already used on each homepage whenever a page has no image of its own. check_site.py now fails any indexable page without og:image (verified by planting the fault). After: same pages/widths and results as baseline.
+Shipped: PR (see git history for number and merge commit).
+
 ## 2026-12-12 23:00 (Europe/Vilnius) - scheduled review
 Baseline (main d8361a8): unit tests OK, build 54 posts, check_site OK (62 pages). Axe WCAG 2.2 AA (2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, newest post, /projects/governance-monitor/, /404.html at 320/390/768/1024/1440: 0 violations. No overflow, no external requests, no console/CSP errors, hero actions visible. Drive: changelog and roadmap updated 12 Dec 20:27 (record PR #9; new low-priority roadmap item "Playwright + axe regression check in CI", scheduled after the homepage/case/enquiry release).
 Finding: on phones the EN/LT/DE switcher links were 32x44 px (40x44 at 421-1100 px) and the Governance Monitor icon-only logo link 40x44 px, below the site's 44 px touch-target standard (WCAG 2.5.8 24 px was met).

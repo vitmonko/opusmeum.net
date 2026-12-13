@@ -31,15 +31,18 @@ L10N = {
     "en": {"news": "Insights", "all": "All insights", "feed": "Opus Meum insights",
            "archive_intro": "Notes from our projects on Power Platform, Copilot and AI governance.",
            "cta_title": "Want to talk about this for your organization?",
-           "cta": "Email us", "locale": "en_GB"},
+           "cta": "Email us", "locale": "en_GB",
+           "share_alt": "Opus Meum logo with the line Microsoft 365, Power Platform and AI"},
     "lt": {"news": "Įžvalgos", "all": "Visos įžvalgos", "feed": "Opus Meum įžvalgos",
            "archive_intro": "Pastabos iš mūsų projektų apie Power Platform, Copilot ir DI valdyseną.",
            "cta_title": "Norite aptarti, kaip tai pritaikyti jūsų organizacijoje?",
-           "cta": "Parašykite mums", "locale": "lt_LT"},
+           "cta": "Parašykite mums", "locale": "lt_LT",
+           "share_alt": "Opus Meum logotipas su užrašu Microsoft 365, Power Platform and AI"},
     "de": {"news": "Einblicke", "all": "Alle Beiträge", "feed": "Opus Meum Einblicke",
            "archive_intro": "Erfahrungen aus unseren Projekten zu Power Platform, Copilot und KI-Governance.",
            "cta_title": "Möchten Sie darüber für Ihr Unternehmen sprechen?",
-           "cta": "Schreiben Sie uns", "locale": "de_DE"},
+           "cta": "Schreiben Sie uns", "locale": "de_DE",
+           "share_alt": "Opus-Meum-Logo mit dem Text Microsoft 365, Power Platform and AI"},
 }
 MONTHS = {
     "en": ["January", "February", "March", "April", "May", "June", "July",
@@ -204,6 +207,13 @@ def shell(lang, *, title, description, canonical, switch, alternates, og_type, e
     if "en" in alternates:
         alt += f'\n  <link rel="alternate" hreflang="x-default" href="{SITE}{alternates["en"]}">'
     e = html.escape
+    if "og:image" not in extra_head:
+        # Pages without their own image (the insights archives) share the site preview image.
+        extra_head = (f'  <meta property="og:image" content="{SITE}/images/share.png">\n'
+                      '  <meta property="og:image:width" content="1200">\n'
+                      '  <meta property="og:image:height" content="630">\n'
+                      f'  <meta property="og:image:alt" content="{e(L10N[lang]["share_alt"])}">\n'
+                      '  <meta name="twitter:card" content="summary_large_image">\n' + extra_head)
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
