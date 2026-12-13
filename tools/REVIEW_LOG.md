@@ -17,6 +17,13 @@ Each run: read this first, do not repeat or reverse what is recorded here, ship 
 - Governance Monitor: tenant pilot verification and architecture sign-off; opusmeum.ai copy still has older wording.
 - Confirm the github-pages environment only accepts deployments from main (not readable through the API proxy).
 
+## 2026-12-13 07:07 (Europe/Vilnius) - scheduled review
+Baseline (main 8dfbdae, PR #11 deployed): unit tests OK, build 54 posts, check_site OK (62 pages). Axe WCAG 2.2 AA (2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, newest post, /projects/governance-monitor/, /404.html at 320/390/768/1024/1440: 0 violations. No overflow, no external requests, no console/CSP errors; phone targets >= 44 px except the known 32x44 language links at 320 px. EN/LT/DE homepages: same ids and links. Drive: changelog and roadmap updated 13 Dec 04:26 only to record PR #11.
+Finding: the insights archive intro, which is also the archive meta description and the RSS feed description, said "Notes from our projects" (LT "Pastabos iš mūsų projektų", DE "Erfahrungen aus unseren Projekten"). The posts are briefings on Microsoft and Anthropic announcements, not project write-ups, and the homepage Insights intro already used neutral wording.
+Decision: fix it (unqualified claim, no owner input). build.py archive_intro now uses the homepage's own Insights intro in each language. New test in test_build.py fails if the archive intro and the homepage Insights intro differ (verified: fails on the old text). After: identical audit results to baseline.
+Shipped: PR (see git history for number and merge commit).
+Next candidates: Governance Monitor page has no og:image:alt or og:locale (every other indexable page has both); a check_site rule for og:image:alt would hold it.
+
 ## 2026-12-13 03:10 (Europe/Vilnius) - scheduled review
 Baseline (main bf8bd6d, PR #10 deployed): unit tests OK, build 54 posts, check_site OK (62 pages). Axe WCAG 2.2 AA (2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, newest post, /projects/governance-monitor/, /404.html at 320/390/768/1024/1440: 0 violations. No overflow, no external requests, no console/CSP errors; phone targets >= 44 px except the known 32x44 language links at 320 px. Drive: changelog and roadmap updated 12 Dec 22:26 only to record PR #10.
 Finding: the three insights archives (/news/, /lt/news/, /de/news/) had no og:image or twitter:card, so links shared on LinkedIn/Teams showed no preview image (every other indexable page has one).

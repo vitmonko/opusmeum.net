@@ -40,5 +40,20 @@ class DuplicateRoutes(unittest.TestCase):
             self.assertEqual(len(build.load_posts(d)), 1)
 
 
+class ArchiveIntro(unittest.TestCase):
+    """The insights archive intro (also its meta and RSS description) must match the
+    hand-edited Insights intro on that language's homepage, so the two never drift apart."""
+
+    def test_archive_intro_matches_homepage(self):
+        import re
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        for lang, folder in (("en", ""), ("lt", "lt"), ("de", "de")):
+            with open(os.path.join(root, folder, "index.html"), encoding="utf-8") as f:
+                page = f.read()
+            m = re.search(r'id="news".*?<div class="section-head">.*?<p>(.*?)</p>', page, re.S)
+            self.assertIsNotNone(m, f"{lang}: Insights intro not found on homepage")
+            self.assertEqual(build.L10N[lang]["archive_intro"], m.group(1).strip(), lang)
+
+
 if __name__ == "__main__":
     unittest.main()
