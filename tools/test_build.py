@@ -74,5 +74,20 @@ class BritishSpelling(unittest.TestCase):
             self.assertEqual(found, [], f"{name}: US spelling {found}")
 
 
+class HeroActions(unittest.TestCase):
+    """The Governance Monitor hero buttons follow the lede directly. A paragraph between
+    them pushed the buttons below the fold on 1280-1536 px laptops and on phones."""
+
+    def test_governance_monitor_actions_follow_lede(self):
+        import re
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "projects", "governance-monitor", "index.html"), encoding="utf-8") as f:
+            page = f.read()
+        hero = re.search(r'<div class="hero-copy">(.*?)<div class="actions">', page, re.S)
+        self.assertIsNotNone(hero, "hero-copy with actions not found")
+        last = re.findall(r'<(?:p|div|h1)\b[^>]*>', hero.group(1))[-1]
+        self.assertIn('class="lede"', last, f"hero actions must follow the lede, not {last}")
+
+
 if __name__ == "__main__":
     unittest.main()
