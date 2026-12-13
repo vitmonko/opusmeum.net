@@ -17,6 +17,13 @@ Each run: read this first, do not repeat or reverse what is recorded here, ship 
 - Governance Monitor: tenant pilot verification and architecture sign-off; opusmeum.ai copy still has older wording.
 - Confirm the github-pages environment only accepts deployments from main (not readable through the API proxy).
 
+## 2026-12-13 23:05 (Europe/Vilnius) - scheduled review
+Baseline (main e2cf702, PR #15 deployed): unit tests OK, build 54 posts, check_site OK (62 pages). Axe WCAG 2.2 AA (2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, the two newest posts, /projects/governance-monitor/, /404.html at 320/390/768/1024/1440: 0 violations; reduced motion 0. No overflow, no external requests, no console/CSP errors; phone targets >= 44 px except the known 32x44 language links at 320 px. Drive: roadmap updated 13 Dec 20:26 and records that PR #15 still left the Governance Monitor buttons below the fold on shorter laptop screens.
+Finding: on /projects/governance-monitor/ the hero buttons ended at 665 px on 1280x650 and 691 px on 1366x657 (also 692 on 1024x600). Cause: the 5-line h1 (59-63 px) sized by width only.
+Decision: fix it (roadmap item, no owner input, no copy or palette change). product.css: on screens wider than 960 px and at most 760 px tall the hero h1 is sized by height (clamp(2.4rem, 7.2vh, 4.1rem), margin-top 18 px). New test in test_build.py fails if that rule is removed (verified it fails on the old CSS). After: buttons at 597 (1280x650), 606 (1366x657), 635 (1536x730); 1440x780 and phones unchanged; homepages unchanged; axe/overflow/requests identical to baseline.
+Still over the fold: 1024x600 (666 px, the two buttons wrap onto two rows) and /lt/ at 320x568 (589 px). Small viewports; not changed.
+Shipped: PR (see git history for number and merge commit).
+
 ## 2026-12-13 19:05 (Europe/Vilnius) - scheduled review
 Baseline (main f036538, PR #14 deployed): unit tests OK, build 54 posts, check_site OK (62 pages). Axe WCAG 2.2 AA (2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, the two newest posts, /projects/governance-monitor/, /404.html at 320/390/768/1024/1440: 0 violations; reduced motion 0. No overflow, no external requests, no console/CSP errors; phone targets >= 44 px except the known 32x44 language links at 320 px. Drive: changelog and roadmap unchanged since 13 Dec 12:26.
 Finding: on /projects/governance-monitor/ the hero buttons ("Discuss a pilot", "Take the SharePoint check") were below the fold on common laptop and phone viewports (bottom edge 822-863 px at 1280x650, 1366x657, 1440x780, 1536x730; 714-765 px on 390x664 and 320x568). The 144 px "Proposed pilot scope" paragraph sat between the lede and the buttons. Homepages EN/LT/DE are fine at all those sizes.

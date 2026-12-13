@@ -88,6 +88,17 @@ class HeroActions(unittest.TestCase):
         last = re.findall(r'<(?:p|div|h1)\b[^>]*>', hero.group(1))[-1]
         self.assertIn('class="lede"', last, f"hero actions must follow the lede, not {last}")
 
+    def test_governance_monitor_headline_scales_on_short_laptops(self):
+        # On 1280x650 / 1366x657 the 5-line headline pushed the hero actions below the fold.
+        import re
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "projects", "assets", "product.css"), encoding="utf-8") as f:
+            css = f.read()
+        block = re.search(r'@media \(min-width: 961px\) and \(max-height: 760px\) \{(.*?)\n\}', css, re.S)
+        self.assertIsNotNone(block, "short-laptop media query for the hero is missing")
+        self.assertRegex(block.group(1), r'\.hero h1 \{[^}]*font-size:[^;]*vh',
+                         "hero h1 must be sized by viewport height on short laptop screens")
+
 
 if __name__ == "__main__":
     unittest.main()
