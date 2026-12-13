@@ -30,7 +30,7 @@ SKIP = {".git", ".github", "tools", "news", "_site", ".gitignore"}
 L10N = {
     "en": {"news": "Insights", "all": "All insights", "feed": "Opus Meum insights",
            "archive_intro": "Practical notes on Power Platform, Copilot and Microsoft 365 governance.",
-           "cta_title": "Want to talk about this for your organization?",
+           "cta_title": "Want to talk about this for your organisation?",
            "cta": "Email us", "locale": "en_GB",
            "share_alt": "Opus Meum logo with the line Microsoft 365, Power Platform and AI"},
     "lt": {"news": "Įžvalgos", "all": "Visos įžvalgos", "feed": "Opus Meum įžvalgos",
