@@ -55,5 +55,24 @@ class ArchiveIntro(unittest.TestCase):
             self.assertEqual(build.L10N[lang]["archive_intro"], m.group(1).strip(), lang)
 
 
+class BritishSpelling(unittest.TestCase):
+    """English pages declare og:locale en_GB, so hand-written English copy uses British
+    spelling (organisation, licence, summarising). News posts are not checked here."""
+
+    US = r"\b\w*(?:iz|yz)(?:e|es|ed|ing|ation|ations)\b|\blicenses\b"
+
+    def test_english_copy_uses_british_spelling(self):
+        import re
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        texts = {"build.L10N['en']": " ".join(build.L10N["en"].values())}
+        for rel in ("index.html", os.path.join("projects", "governance-monitor", "index.html")):
+            with open(os.path.join(root, rel), encoding="utf-8") as f:
+                page = re.sub(r"<script.*?</script>|<style.*?</style>", " ", f.read(), flags=re.S)
+            texts[rel] = re.sub(r"<[^>]+>", " ", page)
+        for name, text in texts.items():
+            found = sorted(set(m.group(0) for m in re.finditer(self.US, text, re.I)))
+            self.assertEqual(found, [], f"{name}: US spelling {found}")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -17,6 +17,12 @@ Each run: read this first, do not repeat or reverse what is recorded here, ship 
 - Governance Monitor: tenant pilot verification and architecture sign-off; opusmeum.ai copy still has older wording.
 - Confirm the github-pages environment only accepts deployments from main (not readable through the API proxy).
 
+## 2026-12-13 15:10 (Europe/Vilnius) - scheduled review
+Baseline (main 6ba7a90, PR #13 deployed): unit tests OK, build 54 posts, check_site OK (62 pages). Axe WCAG 2.2 AA (2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, the two newest posts, /projects/governance-monitor/, /404.html at 320/390/768/1024/1440: 0 violations. No overflow, no external requests, no console/CSP errors, hero actions visible; phone targets >= 44 px except the known 32x44 language links at 320 px. EN/LT/DE homepages: same ids and links. Drive: changelog and roadmap updated 13 Dec 12:26 only to record PR #13.
+Finding: English copy mixed US and British spelling while the pages declare en_GB: homepage "organizations", "organization", "licenses" (x2), "Summarizing" next to "organisation", "anonymised"; the CTA on every English insight said "your organization". The Governance Monitor page was already British throughout.
+Decision: fix it (consistency of terms, no owner input; LT/DE unaffected). Homepage and build.py CTA now British. New test in test_build.py fails on -ize/-yze forms or "licenses" in the English homepage, Governance Monitor page and build.py English strings (JSON-LD and news posts excluded; verified it fails on the old text). After: audit output identical to baseline.
+Shipped: PR (see git history for number and merge commit).
+
 ## 2026-12-13 11:05 (Europe/Vilnius) - scheduled review
 Baseline (main 92ba04f, PR #12 deployed): unit tests OK, build 54 posts, check_site OK (62 pages). Axe WCAG 2.2 AA (2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, newest post, /projects/governance-monitor/, /404.html at 320/390/768/1024/1440: 0 violations. No overflow, no external requests, no console/CSP errors; phone targets >= 44 px except the known 32x44 language links at 320 px (skip links are off-screen until focused). Drive: changelog and roadmap updated 13 Dec 08:26 only to record PR #12.
 Finding: /projects/governance-monitor/ was the only indexable page without og:image:alt (share previews had no text alternative) and og:locale.
