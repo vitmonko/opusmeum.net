@@ -7,7 +7,8 @@ exist, duplicate or broken sitemap entries, XML that does not parse, canonical U
 do not point at the page itself, language alternates (hreflang) that do not point back, and
 page basics: <html lang>, a title and meta description (titles unique across indexable pages),
 exactly one <h1>, alt text on every image, JSON-LD structured data that parses, and an
-og:image social preview on every indexable page.
+og:image social preview (with og:image:alt) and an og:locale matching <html lang> on every
+indexable page.
 Standard library only.
 """
 import json
@@ -28,7 +29,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.ids, self.refs, self.canonical, self.alternates = set(), [], None, {}
-        self.lang = self.description = self.robots = self.og_image = None
+        self.lang = self.description = self.robots = self.og_image = self.og_image_alt = self.og_locale = None
         self.title, self.h1, self.imgs_no_alt, self.jsonld = "", 0, [], []
         self._in = None
 
@@ -66,6 +67,10 @@ class Page(HTMLParser):
             self.canonical = a.get("href")
         if tag == "link" and a.get("rel") == "alternate" and a.get("hreflang"):
             self.alternates[a["hreflang"]] = a.get("href")
+        if tag == "meta" and a.get("property") == "og:image:alt":
+            self.og_image_alt = (a.get("content") or "").strip()
+        if tag == "meta" and a.get("property") == "og:locale":
+            self.og_locale = a.get("content") or ""
         if tag == "meta" and a.get("property") == "og:image":
             self.og_image = a.get("content")
             self.refs.append(a.get("content"))
@@ -162,6 +167,13 @@ def main():
                 errors.append(f"{url}: JSON-LD does not parse ({e})")
         if "noindex" not in (page.robots or "") and page.canonical and not page.og_image:
             errors.append(f"{url}: indexable page has no og:image social preview")
+        if page.og_image and not page.og_image_alt:
+            errors.append(f"{url}: og:image has no og:image:alt text")
+        if "noindex" not in (page.robots or "") and page.canonical and page.lang:
+            if not page.og_locale:
+                errors.append(f"{url}: indexable page has no og:locale")
+            elif page.og_locale.split("_")[0].lower() != page.lang.split("-")[0].lower():
+                errors.append(f"{url}: og:locale {page.og_locale} does not match <html lang=\"{page.lang}\">")
         if "noindex" not in (page.robots or "") and page.title.strip():
             titles.setdefault(page.title.strip(), []).append(url)
     for title, urls in titles.items():
