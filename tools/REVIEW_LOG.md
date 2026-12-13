@@ -17,6 +17,13 @@ Each run: read this first, do not repeat or reverse what is recorded here, ship 
 - Governance Monitor: tenant pilot verification and architecture sign-off; opusmeum.ai copy still has older wording.
 - Confirm the github-pages environment only accepts deployments from main (not readable through the API proxy).
 
+## 2026-12-13 11:05 (Europe/Vilnius) - scheduled review
+Baseline (main 92ba04f, PR #12 deployed): unit tests OK, build 54 posts, check_site OK (62 pages). Axe WCAG 2.2 AA (2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, newest post, /projects/governance-monitor/, /404.html at 320/390/768/1024/1440: 0 violations. No overflow, no external requests, no console/CSP errors; phone targets >= 44 px except the known 32x44 language links at 320 px (skip links are off-screen until focused). Drive: changelog and roadmap updated 13 Dec 08:26 only to record PR #12.
+Finding: /projects/governance-monitor/ was the only indexable page without og:image:alt (share previews had no text alternative) and og:locale.
+Decision: fix it (metadata gap carried from the last entry, no owner input). Added og:locale en_GB and the English homepage's alt text for the same share image. check_site.py now fails an og:image without og:image:alt, and an indexable page without og:locale or whose og:locale language differs from <html lang> (verified: the old page fails with 2 problems). After: audit output identical to baseline.
+Shipped: PR (see git history for number and merge commit).
+Next candidates: none urgent; insights archives and the Governance Monitor page have no JSON-LD (optional, only with facts already on the site).
+
 ## 2026-12-13 07:07 (Europe/Vilnius) - scheduled review
 Baseline (main 8dfbdae, PR #11 deployed): unit tests OK, build 54 posts, check_site OK (62 pages). Axe WCAG 2.2 AA (2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, newest post, /projects/governance-monitor/, /404.html at 320/390/768/1024/1440: 0 violations. No overflow, no external requests, no console/CSP errors; phone targets >= 44 px except the known 32x44 language links at 320 px. EN/LT/DE homepages: same ids and links. Drive: changelog and roadmap updated 13 Dec 04:26 only to record PR #11.
 Finding: the insights archive intro, which is also the archive meta description and the RSS feed description, said "Notes from our projects" (LT "Pastabos iš mūsų projektų", DE "Erfahrungen aus unseren Projekten"). The posts are briefings on Microsoft and Anthropic announcements, not project write-ups, and the homepage Insights intro already used neutral wording.
