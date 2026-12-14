@@ -229,7 +229,8 @@ section { padding: clamp(52px, 7vw, 96px) 0; }
 .post { padding: clamp(48px, 8vw, 96px) 0 clamp(72px, 10vw, 128px); }
 .post .wrap { max-width: calc(46rem + 2 * var(--gutter)); }
 .post-crumb { margin-bottom: 40px; }
-.post-crumb a { color: var(--graphite); font-weight: 500; text-underline-offset: 4px; }
+/* 44px touch target for the back-to-Insights link; the negative margin keeps the text where it was. */
+.post-crumb a { color: var(--graphite); font-weight: 500; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; margin: -11px 0; }
 .post-crumb a:hover { color: var(--ink); }
 .post-head { padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--ink); }
 .post-cover { margin: 0 0 48px; }
