@@ -17,6 +17,12 @@ Each run: read this first, do not repeat or reverse what is recorded here, ship 
 - Governance Monitor: tenant pilot verification and architecture sign-off; opusmeum.ai copy still has older wording.
 - Confirm the github-pages environment only accepts deployments from main (not readable through the API proxy).
 
+## 2026-12-14 03:09 (Europe/Vilnius) - scheduled review
+Baseline (main 8864800, PR #16 deployed): unit tests OK, build 54 posts, check_site OK (62 pages). Axe WCAG 2.2 AA (2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, newest post (microsoft-365-data-residency-choice), /projects/governance-monitor/, /404.html at 320/390/768/1024/1440 and reduced motion at 390: 0 violations. No overflow, no external requests, no console/CSP errors. Drive: roadmap updated 14 Dec 00:26 to record PR #16; notes the Governance Monitor buttons still wrap below the fold at 1024x600 (small viewport, left as recorded on 13 Dec).
+Finding: on every insight post (EN/LT/DE, 54 pages) the standalone "Insights" back link above the title was 60x22 px on phones, below the site's 44 px touch-target standard (WCAG 2.5.8 met by spacing). Inline source links in post text are exempt and unchanged.
+Decision: fix it (touch target, no owner input, no visual change). styles.css: .post-crumb a is inline-flex, min-height 44 px, margin -11px 0, so the text and the title stay in place (measured: crumb paragraph and h1 positions identical at 320/390/768/1440). New test in test_build.py fails if the rule is removed (verified on the old CSS). After: link 60x44; audit otherwise identical to baseline.
+Shipped: PR (see git history for number and merge commit).
+
 ## 2026-12-13 23:05 (Europe/Vilnius) - scheduled review
 Baseline (main e2cf702, PR #15 deployed): unit tests OK, build 54 posts, check_site OK (62 pages). Axe WCAG 2.2 AA (2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, the two newest posts, /projects/governance-monitor/, /404.html at 320/390/768/1024/1440: 0 violations; reduced motion 0. No overflow, no external requests, no console/CSP errors; phone targets >= 44 px except the known 32x44 language links at 320 px. Drive: roadmap updated 13 Dec 20:26 and records that PR #15 still left the Governance Monitor buttons below the fold on shorter laptop screens.
 Finding: on /projects/governance-monitor/ the hero buttons ended at 665 px on 1280x650 and 691 px on 1366x657 (also 692 on 1024x600). Cause: the 5-line h1 (59-63 px) sized by width only.

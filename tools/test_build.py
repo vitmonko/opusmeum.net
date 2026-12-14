@@ -100,5 +100,20 @@ class HeroActions(unittest.TestCase):
                          "hero h1 must be sized by viewport height on short laptop screens")
 
 
+
+class TouchTargets(unittest.TestCase):
+    """Standalone links keep a 44 px touch target. The back-to-Insights link on every post
+    was 22 px tall on phones."""
+
+    def test_post_crumb_link_is_44px(self):
+        import re
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        self.assertIn('class="post-crumb"', open(os.path.join(root, "tools", "build.py"), encoding="utf-8").read())
+        with open(os.path.join(root, "styles.css"), encoding="utf-8") as f:
+            css = f.read()
+        rules = " ".join(re.findall(r'\.post-crumb a \{([^}]*)\}', css))
+        self.assertRegex(rules, r'min-height:\s*44px', ".post-crumb a needs min-height: 44px")
+        self.assertRegex(rules, r'display:\s*inline-(?:flex|block)', ".post-crumb a must be inline-flex/inline-block for min-height to apply")
+
 if __name__ == "__main__":
     unittest.main()
