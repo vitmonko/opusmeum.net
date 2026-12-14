@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f3f4f6"/>
+  <path d="M90 520 H1110" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <!-- small task -->
+  <rect x="130" y="420" width="90" height="90" rx="16" fill="#fff" stroke="#000" stroke-width="12"/>
+  <g stroke="#f3f4f6" stroke-width="8"><rect x="250" y="466" width="120" height="44" rx="22" fill="#000"/></g>
+  <!-- medium task -->
+  <rect x="440" y="340" width="150" height="170" rx="20" fill="#fff" stroke="#000" stroke-width="12"/>
+  <path d="M470 380 H560 M470 420 H530" stroke="#dfe2e6" stroke-width="14" stroke-linecap="round"/>
+  <g stroke="#f3f4f6" stroke-width="8">
+    <rect x="620" y="466" width="120" height="44" rx="22" fill="#000"/>
+    <rect x="620" y="426" width="120" height="44" rx="22" fill="#000"/>
+  </g>
+  <!-- large task -->
+  <rect x="800" y="180" width="170" height="330" rx="22" fill="#000"/>
+  <path d="M835 230 H935 M835 275 H905 M835 320 H935" stroke="#f3f4f6" stroke-width="14" stroke-linecap="round"/>
+  <g stroke="#f3f4f6" stroke-width="8">
+    <rect x="990" y="466" width="120" height="44" rx="22" fill="#000"/>
+    <rect x="990" y="426" width="120" height="44" rx="22" fill="#000"/>
+    <rect x="990" y="386" width="120" height="44" rx="22" fill="#000"/>
+    <rect x="990" y="346" width="120" height="44" rx="22" fill="#000"/>
+  </g>
+  <!-- rising trend -->
+  <path d="M175 360 C330 340 420 240 515 270 S760 120 885 110" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <circle cx="885" cy="110" r="16" fill="#000"/>
+</svg>
