@@ -8,7 +8,7 @@
 <title>SharePoint Governance Monitor Pilot | Opus Meum</title>
 <meta name="description" content="A proposed SharePoint governance pilot from Opus Meum. Identify ownership, activity and sharing risks and track owner decisions.">
 <meta property="og:title" content="SharePoint Governance Monitor Pilot | Opus Meum">
-<meta property="og:description" content="SharePoint governance reviews, from finding to resolution. Enquire about the Governance Monitor pilot.">
+<meta property="og:description" content="Find SharePoint governance risks, collect owner decisions and give IT a follow-up record. Enquire about the Governance Monitor pilot.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://opusmeum.net/projects/governance-monitor/">
@@ -34,8 +34,8 @@
     <a class="brand" href="/" aria-label="Opus Meum home"><svg viewBox="530 180 870 480" aria-hidden="true" focusable="false"><defs><mask id="c" maskUnits="userSpaceOnUse" x="500" y="150" width="1000" height="600"><rect x="500" y="150" width="1000" height="600" fill="#fff"/><polygon points="876,360 1500,360 1500,900 1416,900" fill="#000"/></mask><clipPath id="t"><rect x="500" y="208" width="1000" height="600"/></clipPath></defs><path mask="url(#c)" d="M 949.7 376.9 A 178 178 0 1 1 902.9 294.1"/><path clip-path="url(#t)" stroke-miterlimit="10" d="M 897.9 289.1 L 1095 486 L 1323 222 L 1323 633"/></svg><span>Opus Meum</span></a>
     <nav class="pnav" aria-label="Page">
       <a href="#checks">Checks</a>
-      <a href="#reports">Reports</a>
-      <a href="#power-platform">Roadmap</a>
+      <a href="#owners">Owner review</a>
+      <a href="#changes">Roadmap</a>
       <a href="#premium">Requirements</a>
       <a class="btn btn-solid btn-sm" href="#pilot">Discuss a pilot</a>
     </nav>
@@ -49,44 +49,80 @@
     <div class="wrap">
       <div class="hero-copy">
         <p class="status"><span class="dot" aria-hidden="true"></span>In development · Pilot enquiries open</p>
-        <h1>SharePoint governance reviews, from finding to resolution</h1>
-        <p class="lede">Find sites with ownership, activity or sharing risks. Give site owners a way to review each finding and give IT a record of what was decided.</p>
+        <h1>Find and review SharePoint governance risks</h1>
+        <p class="lede">See which sites need attention, collect site-owner recommendations and give IT a record of what to do next.</p>
         <div class="actions">
           <a class="btn btn-solid" href="#pilot">Discuss a pilot</a>
-          <a class="btn btn-line" href="https://vitmonko.github.io/opusmeum.ai/sharepoint-governance/">Take the SharePoint check</a>
+          <a class="btn btn-line" href="#owners">See a sample finding</a>
         </div>
-        <p class="fact"><strong>Proposed pilot scope.</strong> One SharePoint Online tenant, an agreed set of sites and checks, an owner review cycle, and a findings summary. We confirm available checks and prerequisites before onboarding.</p>
-        <p class="pilot-fit">For Microsoft 365 teams preparing for Copilot or reviewing site ownership and external sharing.</p>
+        <div class="pilot-fit">
+          <h2>What you get in the proposed pilot</h2>
+          <ul>
+            <li>One scan of agreed sites in your SharePoint Online tenant</li>
+            <li>Prioritised findings with supporting evidence</li>
+            <li>One owner-review cycle</li>
+            <li>An IT follow-up summary</li>
+          </ul>
+          <p>We agree the available checks and prerequisites with your IT team before onboarding.</p>
+        </div>
       </div>
 
-      <div class="app-frame" role="img" aria-label="Illustrative dashboard with sample data, including a health score of 64, four finding counts and a list of open findings">
-        <div class="app-bar"><i></i><i></i><i></i><span>Illustrative dashboard · Sample data</span></div>
-        <div class="app-body">
-          <aside class="app-side" aria-hidden="true">
-            <b class="on">Overview</b><b>Sites</b><b>Findings</b><b>Reviews</b><b>Policies</b>
-          </aside>
-          <div class="app-main" aria-hidden="true">
-            <div class="score-row">
-              <div>
-                <span class="k">Tenant health</span>
-                <span class="score"><span data-count="64">64</span><small>/100</small></span>
-              </div>
-              <div class="spark"><span class="gm-s1"></span><span class="gm-s2"></span><span class="gm-s3"></span><span class="gm-s4"></span><span class="gm-s5"></span><span class="gm-s6"></span></div>
-            </div>
-            <div class="tiles">
-              <div><span class="k">No owner</span><b>23</b></div>
-              <div><span class="k">Inactive 180 days</span><b>41</b></div>
-              <div><span class="k">Open to everyone</span><b>9</b></div>
-              <div><span class="k">Guests on site</span><b>112</b></div>
-            </div>
-            <div class="rows">
-              <div class="row head"><span>Site</span><span>Finding</span><span>Severity</span></div>
-              <div class="row"><span>Finance Contracts</span><span>Everyone except external users</span><span class="sev crit">Critical</span></div>
-              <div class="row"><span>Project Atlas</span><span>Owner account disabled</span><span class="sev high">High</span></div>
-              <div class="row"><span>HR Onboarding 2023</span><span>No activity for 412 days</span><span class="sev med">Medium</span></div>
-              <div class="row"><span>Sales EMEA</span><span>14 Anyone links</span><span class="sev high">High</span></div>
-            </div>
+      <div class="app-frame">
+        <div class="app-bar"><span>SharePoint overview · Sample data</span></div>
+        <div class="app-main">
+          <div class="site-line">
+            <h2 class="app-heading">Findings requiring action</h2>
+            <p class="scan-meta">Last scan <time datetime="2026-12-10">10 Dec 2026</time><br>120 of 124 scoped sites scanned</p>
           </div>
+          <dl class="app-metrics">
+            <div><dt>Critical findings</dt><dd>3</dd></div>
+            <div><dt>High-severity findings</dt><dd>12</dd></div>
+            <div><dt>Owner reviews pending</dt><dd>8</dd></div>
+          </dl>
+          <div class="rows" role="table" aria-label="Sample findings by severity">
+            <div class="row head" role="row"><span role="columnheader">Site</span><span role="columnheader">Finding</span><span role="columnheader">Severity</span></div>
+            <div class="row" role="row"><span role="cell">Finance Contracts</span><span role="cell">Everyone except external users has read access</span><span role="cell" class="sev crit">Critical</span></div>
+            <div class="row" role="row"><span role="cell">Project Atlas</span><span role="cell">Owner account disabled</span><span role="cell" class="sev high">High</span></div>
+            <div class="row" role="row"><span role="cell">Sales EMEA</span><span role="cell">14 Anyone links</span><span role="cell" class="sev high">High</span></div>
+            <div class="row featured" role="row"><span role="cell">HR Onboarding 2023</span><span role="cell">No activity for 412 days</span><span role="cell" class="sev med">Medium</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample walkthrough -->
+  <section class="sec" id="owners">
+    <div class="wrap split">
+      <div>
+        <h2>From finding to owner decision</h2>
+        <p class="sub">In this sample, the scan flags HR Onboarding 2023 after 412 days of inactivity. The site owner explains whether the site is still needed. IT reviews the recommendation and records the action taken.</p>
+        <ol class="walkthrough">
+          <li><b>Find the inactive site.</b> Use the last activity date to decide whether it needs review.</li>
+          <li><b>Ask the site owner.</b> Record their recommendation and flag sharing for review if needed.</li>
+          <li><b>Hand the decision to IT.</b> The SharePoint administrator checks retention and sharing requirements before acting.</li>
+        </ol>
+      </div>
+      <div class="review">
+        <div class="tcard">
+          <div class="tcard-top"><span><b>Site owner review</b><small>Interactive sample</small></span></div>
+          <p class="tq">Is <b>HR Onboarding 2023</b> still needed?</p>
+          <p class="review-evidence">412 days since last activity</p>
+          <ul class="tfacts">
+            <li><span>Storage</span><b>3.8 GB</b></li>
+            <li><span>Guest users</span><b>2</b></li>
+          </ul>
+          <form id="owner-sample" hidden>
+            <fieldset>
+              <legend>Your recommendation</legend>
+              <label><input type="radio" name="recommendation" value="keep" required> Keep</label>
+              <label><input type="radio" name="recommendation" value="archive"> Recommend for archive</label>
+            </fieldset>
+            <label class="sharing-option"><input type="checkbox" name="sharing"> Also ask IT to review sharing</label>
+            <button type="submit" class="btn btn-solid">Submit recommendation</button>
+            <p id="owner-result" role="status"></p>
+          </form>
+          <noscript><p class="review-evidence">Sample decision: Recommend for archive. Next step: IT reviews the recommendation.</p></noscript>
         </div>
       </div>
     </div>
@@ -107,6 +143,7 @@
         <li class="card"><span class="n">3 checks</span><h3>Ranks storage use</h3><p>Sites near quota, libraries over 5,000 items and high version limits.</p></li>
         <li class="card"><span class="n">3 checks</span><h3>Checks site hygiene</h3><p>Naming rules, missing sensitivity labels and sites without a description.</p></li>
       </ul>
+      <p class="check-link">Preparing for Copilot? <a href="https://vitmonko.github.io/opusmeum.ai/sharepoint-governance/">Take the SharePoint self-check</a>.</p>
     </div>
   </section>
 
@@ -131,13 +168,6 @@
             <path id="l4" d="M335 320 C 352 320, 352 92, 370 92"/>
             <path id="l5" d="M335 190 C 352 190, 352 312, 370 312"/>
           </g>
-          <g class="pulses">
-            <circle r="4"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="2.8s" begin=".7s" repeatCount="indefinite"><mpath href="#l2"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="1.4s" begin=".3s" repeatCount="indefinite"><mpath href="#l3"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="2.8s" begin="1.1s" repeatCount="indefinite"><mpath href="#l4"/></animateMotion></circle>
-            <circle r="4"><animateMotion dur="2.8s" begin="1.6s" repeatCount="indefinite"><mpath href="#l5"/></animateMotion></circle>
-          </g>
         </svg>
         <div class="gm-s7 node"><b>SharePoint admin site</b><span>All sites, storage, activity</span></div>
         <div class="gm-s8 node"><b>Microsoft 365 groups</b><span>Owners, members, guests</span></div>
@@ -149,137 +179,18 @@
     </div>
   </section>
 
-  <!-- Owner reviews: looping Teams card -->
-  <section class="sec" id="owners">
-    <div class="wrap split">
-      <div>
-        <h2>Site owners confirm what stays</h2>
-        <p class="sub">The proposed review lets owners recommend keeping a site, archiving it or reviewing its sharing. The pilot records each decision for IT follow-up.</p>
-        <p class="sub">A SharePoint administrator reviews and applies changes, such as setting a site to read-only. Automated remediation is planned separately.</p>
+  <!-- Data and security -->
+  <section class="sec" id="data">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Your data stays in your tenant</h2>
+        <p>The proposed pilot stores findings and owner decisions in the customer’s Microsoft 365 tenant.</p>
       </div>
-      <div class="review" id="review">
-        <div class="tcard">
-          <div class="tcard-top"><span class="tlogo" aria-hidden="true">GM</span><span><b>Governance Monitor</b><small>Illustrative owner review</small></span></div>
-          <p class="tq">Is <b>HR Onboarding 2023</b> still needed?</p>
-          <ul class="tfacts">
-            <li><span>Last activity</span><b>412 days ago</b></li>
-            <li><span>Storage</span><b>3.8 GB</b></li>
-            <li><span>Guests</span><b>2</b></li>
-          </ul>
-          <div class="tbtns">
-            <span class="tb" data-step="keep">Keep</span>
-            <span class="tb" data-step="archive">Recommend for archive</span>
-            <span class="tb" data-step="fix">Review sharing</span>
-          </div>
-          <p class="tdone" aria-live="off">Recommendation recorded for IT review.</p>
-        </div>
-        <button class="btn btn-text pause" type="button" aria-pressed="false" id="pause">Pause animation</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Changes, deadlines, exceptions, owners -->
-  <section class="sec" id="changes">
-    <div class="wrap split">
-      <div>
-        <h2>Planned follow-up controls</h2>
-        <p class="sub">The roadmap adds scan-to-scan changes, owners and deadlines for findings, and time-limited exceptions.</p>
-        <ul class="mini">
-          <li><h3>Shows permission changes</h3><p>New guests, groups and broad grants on each site since the last scan.</p></li>
-          <li><h3>Tracks fix deadlines</h3><p>Due dates by severity, with reminders to the owner and then their manager.</p></li>
-          <li><h3>Expires risk exceptions</h3><p>Each exception has an approver and an end date. Then the finding reopens.</p></li>
-          <li><h3>Splits business and technical owners</h3><p>Business owners confirm a site is needed. Technical owners fix its settings.</p></li>
-        </ul>
-      </div>
-      <div class="app-frame" role="img" aria-label="Permission changes on the Finance Contracts site since the last scan, with a fix due in 5 days">
-        <div class="app-bar"><i></i><i></i><i></i><span>Sample follow-up view</span></div>
-        <div class="app-main" aria-hidden="true">
-          <div class="site-line">
-            <div><span class="k">Site</span><b>Finance Contracts</b></div>
-            <span class="due">Fix due in 5 days</span>
-          </div>
-          <div class="owners">
-            <div><span class="k">Business owner</span><b>Head of Finance</b></div>
-            <div><span class="k">Technical owner</span><b>IT, Collaboration team</b></div>
-          </div>
-          <div class="rows diff">
-            <div class="row add"><span>Everyone except external users</span><span>Read access granted</span><span class="sev crit">Critical</span></div>
-            <div class="row add"><span>2 guests</span><span>Added to Members</span><span class="sev high">High</span></div>
-            <div class="row add"><span>Anyone link</span><span>Created on 3 files</span><span class="sev high">High</span></div>
-            <div class="row del"><span>Second owner</span><span>Removed, account disabled</span><span class="sev med">Medium</span></div>
-          </div>
-          <div class="exc"><span class="k">Exception</span><span>Anyone links on the Price list folder, approved by the Head of Finance until 31 March</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Power Platform and agents on standard licences -->
-  <section class="sec" id="power-platform">
-    <div class="wrap split">
-      <div>
-        <h2>Planned Power Platform and agent coverage</h2>
-        <p class="sub">The planned inventory uses Power Platform for Admins V2. Microsoft classifies it as a standard connector. The inventory query requires a delegated user connection with a supported role.</p>
-        <ul class="ticks">
-          <li>Supported apps, cloud flows, Copilot Studio agents and Agent Builder agents</li>
-          <li>Owners who have left, and items with a single owner</li>
-          <li>Apps and flows unused for 90 days, and flows that keep failing</li>
-          <li>Apps shared with the whole organisation, and business apps in the default environment</li>
-          <li>The connectors each item uses, checked against your data policies</li>
-        </ul>
-      </div>
-      <div class="app-frame" role="img" aria-label="Inventory view with an app, a flow and two agents, each with its owner and a finding">
-        <div class="app-bar"><i></i><i></i><i></i><span>Sample Power Platform inventory</span></div>
-        <div class="app-main" aria-hidden="true">
-          <div class="tiles">
-            <div><span class="k">Apps</span><b>186</b></div>
-            <div><span class="k">Flows</span><b>412</b></div>
-            <div><span class="k">Agents</span><b>37</b></div>
-            <div><span class="k">Owner left</span><b>19</b></div>
-          </div>
-          <div class="rows">
-            <div class="row head"><span>Item</span><span>Finding</span><span>Severity</span></div>
-            <div class="row"><span><em class="type">App</em>Expense Claims</span><span>Shared with everyone, default environment</span><span class="sev high">High</span></div>
-            <div class="row"><span><em class="type">Flow</em>Invoice to Dropbox</span><span>Sends files to a personal service</span><span class="sev crit">Critical</span></div>
-            <div class="row"><span><em class="type">Agent</em>HR Policy Helper</span><span>Owner account disabled</span><span class="sev high">High</span></div>
-            <div class="row"><span><em class="type">Agent</em>Sales Q&amp;A</span><span>No use for 120 days</span><span class="sev med">Medium</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Reports, trends, readiness, evidence -->
-  <section class="sec" id="reports">
-    <div class="wrap split">
-      <div>
-        <h2>First-scan summary and planned reports</h2>
-        <p class="sub">The first scan is planned to produce a scoped summary of findings, evidence and recommended follow-up. The report below illustrates later capabilities.</p>
-        <ul class="mini">
-          <li><h3>Sends a monthly management report</h3><p>Planned summary of top risks and overdue fixes. Delivery format and licensing depend on the reporting setup.</p></li>
-          <li><h3>Keeps a risk trend</h3><p>Tenant and area scores every day, and each site's score every month.</p></li>
-          <li><h3>Measures Copilot readiness</h3><p>Your self-check answers next to what the scan measured.</p></li>
-          <li><h3>Keeps review evidence</h3><p>The proposed design keeps review history in SharePoint. Purview record labels are an optional control with separate licensing and configuration.</p></li>
-        </ul>
-      </div>
-      <div class="app-frame" role="img" aria-label="Monthly report with a tenant score trend rising from 48 to 71 over twelve months, and Copilot readiness of 78 percent answered against 54 percent measured">
-        <div class="app-bar"><i></i><i></i><i></i><span>Illustrative report · Sample data</span></div>
-        <div class="app-main" aria-hidden="true">
-          <div class="score-row">
-            <div><span class="k">Tenant health, 12 months</span><span class="score">71<small>/100</small></span></div>
-            <span class="trend">+23 since last year</span>
-          </div>
-          <div class="chart">
-            <span class="gm-s2"></span><span class="gm-s13"></span><span class="gm-s14"></span><span class="gm-s15"></span><span class="gm-s4"></span><span class="gm-s5"></span><span class="gm-s16"></span><span class="gm-s17"></span><span class="gm-s6"></span><span class="gm-s18"></span><span class="gm-s19"></span><span class="gm-s20"></span>
-          </div>
-          <div class="ready">
-            <span class="k">Copilot readiness</span>
-            <div class="rbar"><span>Self-check answers</span><i class="gm-s21"></i><b>78%</b></div>
-            <div class="rbar"><span>Measured by the scan</span><i class="gm-s22"></i><b>54%</b></div>
-          </div>
-          <div class="evid"><span class="k">Review evidence</span><span>October reviews: 212 of 230 answered, PDF saved to the Governance records library</span></div>
-        </div>
-      </div>
+      <ul class="cards three">
+        <li class="card"><h3>Results in your SharePoint lists</h3><p>Sites, findings and reviews live on a governance site that you own and control.</p></li>
+        <li class="card"><h3>Approved connections</h3><p>Agree collection and admin action permissions with IT. Review the identities, access scope and applicable tenant policies during onboarding.</p></li>
+        <li class="card"><h3>Installation review</h3><p>We confirm the SPFx deployment, flow connections and validation steps before scheduling setup.</p></li>
+      </ul>
     </div>
   </section>
 
@@ -300,18 +211,115 @@
     </div>
   </section>
 
-  <!-- Data and security -->
-  <section class="sec" id="data">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Your data stays in your tenant</h2>
-        <p>The proposed pilot stores findings and owner decisions in the customer’s Microsoft 365 tenant.</p>
+  <!-- Changes, deadlines, exceptions, owners -->
+  <section class="sec" id="changes">
+    <div class="wrap split">
+      <div>
+        <h2>Planned follow-up controls</h2>
+        <p class="sub">The roadmap adds scan-to-scan changes, owners and deadlines for findings, and time-limited exceptions.</p>
+        <ul class="mini">
+          <li><h3>Shows permission changes</h3><p>New guests, groups and broad grants on each site since the last scan.</p></li>
+          <li><h3>Tracks fix deadlines</h3><p>Due dates by severity, with reminders to the owner and then their manager.</p></li>
+          <li><h3>Expires risk exceptions</h3><p>Each exception has an approver and an end date. Then the finding reopens.</p></li>
+          <li><h3>Splits business and technical owners</h3><p>Business owners confirm a site is needed. Technical owners fix its settings.</p></li>
+        </ul>
       </div>
-      <ul class="cards three">
-        <li class="card"><h3>Results in your SharePoint lists</h3><p>Sites, findings and reviews live on a governance site that you own and control.</p></li>
-        <li class="card"><h3>Approved connections</h3><p>Agree collection and admin action permissions with IT. Review the identities, access scope and applicable tenant policies during onboarding.</p></li>
-        <li class="card"><h3>Installation review</h3><p>We confirm the SPFx deployment, flow connections and validation steps before scheduling setup.</p></li>
-      </ul>
+      <div class="app-frame">
+        <div class="app-bar"><span>IT follow-up · Planned · Sample data</span></div>
+        <div class="app-main">
+          <div class="site-line">
+            <div><span class="k">Site</span><b>HR Onboarding 2023</b></div>
+            <span class="due">Due 17 Dec 2026</span>
+          </div>
+          <dl class="follow-up">
+            <div><dt>Owner recommendation</dt><dd>Recommend for archive</dd></div>
+            <div><dt>Assigned to</dt><dd>IT collaboration team</dd></div>
+            <div><dt>Status</dt><dd>Awaiting IT review</dd></div>
+            <div><dt>Next action</dt><dd>Check retention and guest access before deciding whether to archive.</dd></div>
+          </dl>
+          <div class="rows" role="table" aria-label="Sample permissions changes">
+            <div class="row head" role="row"><span role="columnheader">Change</span><span role="columnheader">Evidence</span><span role="columnheader">Severity</span></div>
+            <div class="row" role="row"><span role="cell">Added</span><span role="cell">1 guest joined Site Members</span><span role="cell" class="sev high">High</span></div>
+            <div class="row" role="row"><span role="cell">Removed</span><span role="cell">Second owner’s account was disabled</span><span role="cell" class="sev med">Medium</span></div>
+          </div>
+          <div class="exc"><span class="k">Exception for the guest access finding</span><span>HR approved access for the onboarding contractor until 31 Dec 2026.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reports, trends, readiness, evidence -->
+  <section class="sec" id="reports">
+    <div class="wrap split">
+      <div>
+        <h2>First-scan summary and planned reports</h2>
+        <p class="sub">The proposed pilot summary covers findings, evidence and recommended follow-up. The sample management report illustrates planned reporting after the first scan.</p>
+        <ul class="mini">
+          <li><h3>Sends a monthly management report</h3><p>Planned summary of top risks and overdue fixes. Delivery format and licensing depend on the reporting setup.</p></li>
+          <li><h3>Tracks open findings</h3><p>Shows how open findings change over time by severity.</p></li>
+          <li><h3>Shows Copilot readiness evidence</h3><p>Shows what your team answered and what the scan verified, with scope for each.</p></li>
+          <li><h3>Keeps review evidence</h3><p>The proposed design keeps review history in SharePoint. Purview record labels are an optional control with separate licensing and configuration.</p></li>
+        </ul>
+      </div>
+      <div class="app-frame">
+        <div class="app-bar"><span>Management report · Planned · Sample data</span></div>
+        <div class="app-main">
+          <dl class="app-metrics">
+            <div><dt>Open critical findings</dt><dd>3</dd></div>
+            <div><dt>Overdue fixes</dt><dd>7</dd></div>
+            <div><dt>Owner decisions recorded</dt><dd>212 <small>/ 230 assigned</small></dd></div>
+          </dl>
+          <div class="report-trend">
+            <h3>Open critical findings by month</h3>
+            <dl class="report-months">
+              <div><dt>Jul 2026</dt><dd><meter min="0" max="12" value="12">12</meter><b>12</b></dd></div>
+              <div><dt>Aug 2026</dt><dd><meter min="0" max="12" value="10">10</meter><b>10</b></dd></div>
+              <div><dt>Sep 2026</dt><dd><meter min="0" max="12" value="8">8</meter><b>8</b></dd></div>
+              <div><dt>Oct 2026</dt><dd><meter min="0" max="12" value="5">5</meter><b>5</b></dd></div>
+              <div><dt>Nov 2026</dt><dd><meter min="0" max="12" value="3">3</meter><b>3</b></dd></div>
+            </dl>
+          </div>
+          <div class="evid">
+            <h3>Copilot readiness evidence</h3>
+            <p>Self-check completion: 14 of 18 questions answered by the IT team.</p>
+            <p>Scan evidence: 27 of 50 sampled sites met the sharing-policy check.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Power Platform and agents on standard licences -->
+  <section class="sec" id="power-platform">
+    <div class="wrap split">
+      <div>
+        <h2>Planned Power Platform and agent coverage</h2>
+        <p class="sub">The planned inventory uses Power Platform for Admins V2. Microsoft classifies it as a standard connector. The inventory query requires a delegated user connection with a supported role.</p>
+        <ul class="ticks">
+          <li>Supported apps, cloud flows, Copilot Studio agents and Agent Builder agents</li>
+          <li>Owners who have left, and items with a single owner</li>
+          <li>Apps and flows unused for 90 days, and flows that keep failing</li>
+          <li>Apps shared with the whole organisation, and business apps in the default environment</li>
+          <li>The connectors each item uses, checked against your data policies</li>
+        </ul>
+      </div>
+      <div class="app-frame">
+        <div class="app-bar"><span>Power Platform inventory · Planned · Sample data</span></div>
+        <div class="app-main">
+          <div class="inventory-filters" id="inventory-filters" hidden>
+            <label>Environment <select id="inventory-environment"><option value="">All environments</option><option>Default</option><option>Production</option></select></label>
+            <label>Asset type <select id="inventory-type"><option value="">All types</option><option>App</option><option>Flow</option><option>Agent</option></select></label>
+          </div>
+          <div class="rows" role="table" aria-label="Sample inventory findings">
+            <div class="row head" role="row"><span role="columnheader">Asset, environment and owner</span><span role="columnheader">Finding</span><span role="columnheader">Severity</span></div>
+            <div class="row" role="row" data-environment="Production" data-type="Flow"><span role="cell"><b>Invoice to Dropbox</b><small>Flow · Production<br>Finance Automation</small></span><span role="cell">Sends files to a personal service</span><span role="cell" class="sev crit">Critical</span></div>
+            <div class="row" role="row" data-environment="Default" data-type="App"><span role="cell"><b>Expense Claims</b><small>App · Default<br>Finance Operations</small></span><span role="cell">Shared with everyone</span><span role="cell" class="sev high">High</span></div>
+            <div class="row" role="row" data-environment="Production" data-type="Agent"><span role="cell"><b>HR Policy Helper</b><small>Agent · Production<br>Alex Morgan</small></span><span role="cell">Owner account disabled</span><span role="cell" class="sev high">High</span></div>
+            <div class="row" role="row" data-environment="Default" data-type="Agent"><span role="cell"><b>Sales Q&amp;A</b><small>Agent · Default<br>Sales Enablement</small></span><span role="cell">No use for 120 days</span><span role="cell" class="sev med">Medium</span></div>
+          </div>
+          <p id="inventory-status" role="status"></p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -320,8 +328,9 @@
     <div class="wrap">
       <h2>Discuss a SharePoint governance pilot</h2>
       <p>Start with one tenant and an agreed set of sites. Bring a SharePoint administrator and an owner for the pilot. If we use Power Automate connections, we will review them with your Power Platform administrator.</p>
-      <p>After your enquiry, we’ll review your priorities, check prerequisites and agree which findings and owner decisions the first review should capture.</p>
+      <p>In the scoping conversation, we’ll confirm how many sites to review, which risks matter most, who will own the review, and what access and connections are needed.</p>
       <a class="btn btn-solid btn-lg" href="mailto:vitalijus@opusmeum.net?subject=Governance%20Monitor%20pilot%20enquiry&amp;body=Organisation%3A%0D%0AApproximate%20number%20of%20sites%20in%20scope%3A%0D%0APriority%20(ownership%2C%20inactive%20sites%2C%20sharing%20or%20Copilot%20readiness)%3A%0D%0ADesired%20timing%3A%0D%0A">Email a pilot enquiry</a>
+      <p><a href="mailto:vitalijus@opusmeum.net">vitalijus@opusmeum.net</a></p>
     </div>
   </section>
 

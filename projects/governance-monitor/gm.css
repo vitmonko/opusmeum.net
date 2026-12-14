@@ -1,39 +1,83 @@
-/* Values that were inline style attributes on the original page (the CSP blocks inline styles). */
-.gm-s1 { --v:.42; }
-.gm-s2 { --v:.48; }
-.gm-s3 { --v:.47; }
-.gm-s4 { --v:.55; }
-.gm-s5 { --v:.58; }
-.gm-s6 { --v:.64; }
-.gm-s7 { left:0;top:11.9%; }
-.gm-s8 { left:0;top:64.3%; }
-.gm-s9 { left:35.6%;top:35.7%; }
-.gm-s10 { left:35.6%;top:71.4%; }
-.gm-s11 { left:71.2%;top:14.3%; }
-.gm-s12 { left:71.2%;top:66.7%; }
-.gm-s13 { --v:.50; }
-.gm-s14 { --v:.49; }
-.gm-s15 { --v:.53; }
-.gm-s16 { --v:.57; }
-.gm-s17 { --v:.61; }
-.gm-s18 { --v:.66; }
-.gm-s19 { --v:.69; }
-.gm-s20 { --v:.71; }
-.gm-s21 { --v:.78; }
-.gm-s22 { --v:.54; }
+/* Position the architecture nodes without inline styles. */
+.gm-s7 { left: 0; top: 11.9%; }
+.gm-s8 { left: 0; top: 64.3%; }
+.gm-s9 { left: 35.6%; top: 35.7%; }
+.gm-s10 { left: 35.6%; top: 71.4%; }
+.gm-s11 { left: 71.2%; top: 14.3%; }
+.gm-s12 { left: 71.2%; top: 66.7%; }
 
-/* Pilot fit line under the hero actions */
-.pilot-fit { margin-top: 20px; max-width: 34em; font-size: .95rem; line-height: 1.5; color: var(--muted, #4b5158); }
-.pilot-fit b { color: var(--ink, #000); font-weight: 600; }
+.product .sec {
+  min-height: 0;
+  padding: clamp(46px, 6vw, 88px) 0;
+  scroll-margin-top: 76px;
+}
+.product .sec.hero { padding-top: clamp(30px, 4vw, 66px); }
+.hero h1 { font-size: clamp(2.4rem, 4.1vw, 3.65rem); max-width: 17ch; }
+.hero .actions { margin-top: 22px; }
+.pilot-fit { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: .95rem; }
+.hero .pilot-fit h2 { font-size: 1.05rem; font-weight: 700; max-width: none; }
+.pilot-fit ul { margin: 8px 0; padding-left: 1.2em; }
+.pilot-fit p, .check-link { color: var(--graphite); }
+.check-link { margin-top: 22px; }
 
-/* Requirements need room for permissions and licensing details. */
+.app-frame { box-shadow: 0 18px 32px -25px rgba(0,0,0,.32); }
+.app-bar { height: auto; min-height: 40px; padding: 8px 16px; }
+.app-bar span { margin: 0; }
+.hero .app-heading { font-size: 1.35rem; letter-spacing: -.015em; max-width: none; }
+.site-line { align-items: start; flex-wrap: wrap; }
+.scan-meta { font-size: .83rem; color: var(--graphite); }
+.app-metrics, .follow-up { display: grid; gap: 12px; margin: 0; }
+.app-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.app-metrics dt, .follow-up dt { font-size: .84rem; color: var(--graphite); }
+.app-metrics dd, .follow-up dd, .report-months dd { margin: 0; }
+.app-metrics dd { margin-top: 3px; font-size: 1.55rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.app-metrics small { display: block; font-size: .8rem; font-weight: 600; }
+.featured { background: var(--mist); }
+.follow-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.follow-up dd { font-weight: 650; }
+#power-platform .row small { display: block; margin-top: 2px; color: var(--graphite); line-height: 1.35; }
+.inventory-filters { display: flex; flex-wrap: wrap; gap: 12px; }
+.inventory-filters label { flex: 1 1 130px; display: grid; gap: 4px; font-weight: 600; }
+.inventory-filters select { min-width: 0; min-height: 44px; padding: 6px; border: 1px solid var(--graphite); border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; }
+#inventory-status:empty, #owner-result:empty, #power-platform [hidden] { display: none; }
+
+.walkthrough { margin: 20px 0 0; padding-left: 1.4em; }
+.walkthrough li { padding-left: 4px; margin-bottom: 8px; }
+.review-evidence { margin-top: 10px; font-weight: 650; }
+#owner-sample fieldset { display: grid; gap: 4px; margin: 16px 0 10px; padding: 0; border: 0; }
+#owner-sample legend { font-weight: 700; }
+#owner-sample label { display: flex; gap: 9px; align-items: center; min-height: 44px; cursor: pointer; }
+#owner-sample input { accent-color: var(--ink); flex: none; width: 18px; height: 18px; margin: 0; }
+#owner-sample .sharing-option { border-top: 1px solid var(--rule); padding-top: 8px; }
+#owner-sample .btn { margin-top: 12px; }
+#owner-result { margin-top: 14px; padding: 10px 12px; border-left: 2px solid var(--ink); background: var(--mist); }
+
+.report-months { display: grid; gap: 4px; margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+.report-months > div, .report-months dd { display: grid; grid-template-columns: 66px minmax(0, 1fr); align-items: center; gap: 8px; }
+.report-months dd { grid-template-columns: minmax(0, 1fr) 2ch; }
+.report-months meter { width: 100%; }
+.report-months meter::-webkit-meter-optimum-value { background: var(--ink); }
+.report-months meter::-moz-meter-bar { background: var(--ink); }
 #premium .crow { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 3fr); }
+
 @media (max-width: 640px) {
+  #power-platform .app-main, .app-main { padding: 14px; }
+  .app-metrics { gap: 8px; }
+  .app-metrics dd { font-size: 1.25rem; }
+  .rows .row.head {
+    display: grid;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   #premium .crow { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   #premium .crow > span:first-child { grid-column: 1 / -1; }
+  #owner-sample .btn { max-width: 100%; white-space: normal; }
 }
-
-/* With the wordmark hidden on phones the logo link is icon-only: keep it a 44px touch target. */
 @media (max-width: 400px) {
   .brand { min-width: 44px; justify-content: center; }
 }
