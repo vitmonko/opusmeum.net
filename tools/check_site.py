@@ -11,6 +11,7 @@ og:image social preview (with og:image:alt) and an og:locale matching <html lang
 indexable page.
 Standard library only.
 """
+import hashlib
 import json
 import os
 import re
@@ -31,6 +32,7 @@ class Page(HTMLParser):
         self.ids, self.refs, self.canonical, self.alternates = set(), [], None, {}
         self.lang = self.description = self.robots = self.og_image = self.og_image_alt = self.og_locale = None
         self.title, self.h1, self.imgs_no_alt, self.jsonld = "", 0, [], []
+        self.assets = []  # stylesheet and script URLs, checked for cache-busting stamps
         self._in = None
 
     def handle_endtag(self, tag):
@@ -74,6 +76,8 @@ class Page(HTMLParser):
         if tag == "meta" and a.get("property") == "og:image":
             self.og_image = a.get("content")
             self.refs.append(a.get("content"))
+        if (tag == "link" and a.get("rel") == "stylesheet" and a.get("href")) or (tag == "script" and a.get("src")):
+            self.assets.append(a.get("href") or a.get("src"))
         for key in ("href", "src"):
             if a.get(key) and not (tag == "link" and a.get("rel") in ("preconnect", "dns-prefetch")):
                 self.refs.append(a[key])
@@ -136,6 +140,16 @@ def main():
                 dest = pages.get(path if path.endswith("/") or path.endswith(".html") else path + "/")
                 if dest is not None and frag not in dest.ids:
                     errors.append(f"{url}: link to missing #{frag} in {path}")
+        # Browsers may cache CSS/JS for ~10 minutes: every local stylesheet and script must carry
+        # the ?v= content stamp from build.py, or a new page can load with an old file.
+        for ref in page.assets:
+            target = local_target(ref, url)
+            if not target or not os.path.isfile(to_file(target[0])):
+                continue
+            with open(to_file(target[0]), "rb") as f:
+                want = hashlib.sha256(f.read()).hexdigest()[:10]
+            if urlsplit(ref).query != f"v={want}":
+                errors.append(f"{url}: {ref} needs the cache-busting stamp ?v={want}")
         if page.canonical and page.canonical != SITE + url:
             errors.append(f"{url}: canonical is {page.canonical}, expected {SITE + url}")
         if page.alternates and page.canonical:

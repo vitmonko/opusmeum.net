@@ -274,6 +274,36 @@ def write(path, text):
     open(full, "w", encoding="utf-8").write(text)
 
 
+ASSET_REF = re.compile(r'(\b(?:href|src)=")(/[^"?#]+\.(?:css|js))(")')
+
+
+def stamp_assets(out):
+    """Cache busting: GitHub Pages lets browsers cache CSS/JS for ~10 minutes, so a new page
+    could load with an old stylesheet or script. Stamp every local CSS/JS reference in every
+    page with a hash of that file's content (?v=...), so a changed file gets a new URL."""
+    import hashlib
+    stamps = {}
+
+    def stamp(m):
+        ref = m.group(2)
+        if ref not in stamps:
+            full = os.path.join(out, ref.lstrip("/"))
+            if not os.path.isfile(full):
+                return m.group(0)  # check_site reports the missing file
+            with open(full, "rb") as f:
+                stamps[ref] = hashlib.sha256(f.read()).hexdigest()[:10]
+        return f"{m.group(1)}{ref}?v={stamps[ref]}{m.group(3)}"
+
+    for folder, _, files in os.walk(out):
+        for name in files:
+            if name.endswith(".html"):
+                path = os.path.join(folder, name)
+                page = open(path, encoding="utf-8").read()
+                stamped = ASSET_REF.sub(stamp, page)
+                if stamped != page:
+                    open(path, "w", encoding="utf-8").write(stamped)
+
+
 def build():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -400,22 +430,7 @@ def build():
             if os.path.isfile(os.path.join(projects_dir, name, "index.html")):
                 sitemap.append((f"/projects/{name}/", today))
 
-    # Cache busting: GitHub Pages lets browsers cache CSS/JS for ~10 minutes, so a new
-    # page could load with an old stylesheet. Stamp each link with a content hash.
-    import hashlib
-    stamps = {}
-    for asset in ("styles.css", "main.js"):
-        with open(os.path.join(OUT, asset), "rb") as f:
-            stamps[asset] = hashlib.sha256(f.read()).hexdigest()[:10]
-    for folder, _, files in os.walk(OUT):
-        for name in files:
-            if not name.endswith(".html"):
-                continue
-            path = os.path.join(folder, name)
-            page = open(path, encoding="utf-8").read()
-            page = page.replace('href="/styles.css"', f'href="/styles.css?v={stamps["styles.css"]}"')
-            page = page.replace('src="/main.js"', f'src="/main.js?v={stamps["main.js"]}"')
-            open(path, "w", encoding="utf-8").write(page)
+    stamp_assets(OUT)
 
     write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
