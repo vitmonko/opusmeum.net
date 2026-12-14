@@ -24,12 +24,13 @@
 <link rel="stylesheet" href="/fonts/urbanist.css">
 <link rel="stylesheet" href="/projects/assets/check.css">
 <link rel="stylesheet" href="/projects/assets/product.css">
+<link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/projects/governance-monitor/gm.css">
 <script src="/projects/governance-monitor/page.js" defer></script>
 </head>
 <body class="product">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
+<header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Opus Meum home"><svg viewBox="530 180 870 480" aria-hidden="true" focusable="false"><defs><mask id="c" maskUnits="userSpaceOnUse" x="500" y="150" width="1000" height="600"><rect x="500" y="150" width="1000" height="600" fill="#fff"/><polygon points="876,360 1500,360 1500,900 1416,900" fill="#000"/></mask><clipPath id="t"><rect x="500" y="208" width="1000" height="600"/></clipPath></defs><path mask="url(#c)" d="M 949.7 376.9 A 178 178 0 1 1 902.9 294.1"/><path clip-path="url(#t)" stroke-miterlimit="10" d="M 897.9 289.1 L 1095 486 L 1323 222 L 1323 633"/></svg><span>Opus Meum</span></a>
     <nav class="pnav" aria-label="Page">
@@ -48,12 +49,12 @@
   <section class="sec hero" data-enter>
     <div class="wrap">
       <div class="hero-copy">
-        <p class="status"><span class="dot" aria-hidden="true"></span>In development · Pilot enquiries open</p>
+        <p class="hero-kicker">In development · Pilot enquiries open</p>
         <h1>Find and review SharePoint governance risks</h1>
         <p class="lede">See which sites need attention, collect site-owner recommendations and give IT a record of what to do next.</p>
         <div class="actions">
           <a class="btn btn-solid" href="#pilot">Discuss a pilot</a>
-          <a class="btn btn-line" href="#owners">See a sample finding</a>
+          <a class="hero-secondary" href="#owners">See a sample finding</a>
         </div>
         <div class="pilot-fit">
           <h2>What you get in the proposed pilot</h2>
@@ -147,35 +148,52 @@
     </div>
   </section>
 
-  <!-- How it runs: diagram -->
   <section class="sec" id="how">
-    <div class="wrap split">
-      <div>
+    <div class="wrap">
+      <div class="section-head architecture-heading">
         <h2>Proposed tenant-hosted design</h2>
-        <p class="sub">The design uses Power Automate for collection, SharePoint lists for findings, and a SharePoint Framework (SPFx) dashboard. We confirm data sources, connections and permissions with your IT team.</p>
-        <ul class="ticks">
-          <li>Agree which sites and metadata the scan can access</li>
-          <li>Store pilot findings in a tenant-owned governance site</li>
-          <li>Review optional integrations separately</li>
-        </ul>
+        <p>Power Automate scans the agreed SharePoint sites. A governance site in your Microsoft 365 tenant stores the findings and owner decisions for IT follow-up.</p>
       </div>
-      <div class="diagram" aria-label="Proposed architecture: SharePoint and Microsoft 365 inventory feed Power Automate, with results in SharePoint lists for the dashboard and owner reviews" role="img">
-        <svg viewBox="0 0 520 420" aria-hidden="true" focusable="false">
-          <g class="lines">
-            <path id="l1" d="M150 82 C 170 82, 165 182, 185 182"/>
-            <path id="l2" d="M150 302 C 170 302, 165 200, 185 200"/>
-            <path id="l3" d="M260 214 L 260 300"/>
-            <path id="l4" d="M335 320 C 352 320, 352 92, 370 92"/>
-            <path id="l5" d="M335 190 C 352 190, 352 312, 370 312"/>
-          </g>
-        </svg>
-        <div class="gm-s7 node"><b>SharePoint admin site</b><span>All sites, storage, activity</span></div>
-        <div class="gm-s8 node"><b>Microsoft 365 groups</b><span>Owners, members, guests</span></div>
-        <div class="gm-s9 node main"><b>Power Automate</b><span>Scheduled collection</span></div>
-        <div class="gm-s10 node"><b>SharePoint lists</b><span>Sites, findings, reviews, log</span></div>
-        <div class="gm-s11 node"><b>Dashboard</b><span>React web part</span></div>
-        <div class="gm-s12 node"><b>Teams and Outlook</b><span>Owner reviews, alerts</span></div>
-      </div>
+      <figure class="flow architecture">
+        <figcaption class="flow-head">
+          <span class="flow-title">How governance data moves through your tenant</span>
+        </figcaption>
+        <ol class="architecture-flow">
+          <li>
+            <h3>Inventory sources</h3>
+            <dl>
+              <dt>SharePoint Online</dt>
+              <dd>Scoped sites, activity, storage and sharing settings</dd>
+              <dt>Microsoft 365 groups</dt>
+              <dd>Owners, members and guests</dd>
+            </dl>
+          </li>
+          <li>
+            <h3>Scheduled collection</h3>
+            <dl>
+              <dt>Power Automate</dt>
+              <dd>Reads approved metadata and evaluates the agreed checks</dd>
+            </dl>
+          </li>
+          <li>
+            <h3>Governance records</h3>
+            <dl>
+              <dt>SharePoint lists</dt>
+              <dd>Store site inventory, findings and owner decisions</dd>
+            </dl>
+          </li>
+          <li>
+            <h3>Review and follow-up</h3>
+            <dl>
+              <dt>SharePoint dashboard</dt>
+              <dd>An SPFx web part helps IT prioritise findings and track review status</dd>
+              <dt>Owner reviews</dt>
+              <dd>Site owners submit recommendations for IT to record and act on</dd>
+            </dl>
+          </li>
+        </ol>
+        <p class="flow-note">We agree the scan scope, connection identities and permissions with your IT team. Teams and Outlook notifications are optional integrations.</p>
+      </figure>
     </div>
   </section>
 
@@ -335,10 +353,15 @@
   </section>
 
 </main>
-<footer class="foot">
+<footer class="site-footer">
   <div class="wrap">
     <span>Opus Meum, Microsoft Power Platform and AI consultancy</span>
-    <span><a href="/#projects">All projects</a> &nbsp; <a href="https://vitmonko.github.io/opusmeum.ai/checks/">Self-checks</a> &nbsp; <a href="/">opusmeum.net</a> &nbsp; <a href="mailto:vitalijus@opusmeum.net">vitalijus@opusmeum.net</a></span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/#projects">All projects</a>
+      <a href="https://vitmonko.github.io/opusmeum.ai/checks/">Self-checks</a>
+      <a href="/">opusmeum.net</a>
+      <a href="mailto:vitalijus@opusmeum.net">vitalijus@opusmeum.net</a>
+    </nav>
   </div>
 </footer>
 </body>
