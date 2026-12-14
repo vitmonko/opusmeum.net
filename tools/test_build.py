@@ -134,3 +134,24 @@ class ProductNames(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CacheBusting(unittest.TestCase):
+    """Every local stylesheet and script gets a content stamp, not only styles.css and main.js."""
+
+    def test_all_local_css_and_js_are_stamped(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "projects", "x"))
+            for rel, body in (("styles.css", "a{}"), ("projects/x/x.css", "b{}"), ("projects/x/x.js", "1")):
+                with open(os.path.join(d, rel), "w") as f:
+                    f.write(body)
+            page = os.path.join(d, "projects", "x", "index.html")
+            with open(page, "w") as f:
+                f.write('<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/projects/x/x.css">'
+                        '<script src="/projects/x/x.js" defer></script><a href="https://example.com/y.css">y</a>')
+            build.stamp_assets(d)
+            build.stamp_assets(d)  # running twice must not stamp twice
+            out = open(page).read()
+            for ref in ("/styles.css", "/projects/x/x.css", "/projects/x/x.js"):
+                self.assertRegex(out, '"' + ref.replace(".", r"\.") + r'\?v=[0-9a-f]{10}"')
+            self.assertIn('href="https://example.com/y.css"', out)
