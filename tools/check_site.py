@@ -160,11 +160,29 @@ def main():
             errors.append(f"{url}: has {page.h1} <h1> elements, expected exactly 1")
         for src in page.imgs_no_alt:
             errors.append(f"{url}: image {src} has no alt attribute (use alt=\"\" if decorative)")
+        types = {}
         for block in page.jsonld:
             try:
-                json.loads(block)
+                data = json.loads(block)
             except ValueError as e:
                 errors.append(f"{url}: JSON-LD does not parse ({e})")
+                continue
+            if isinstance(data, dict):
+                types[data.get("@type")] = data
+        if "BlogPosting" in types:
+            crumbs = types.get("BreadcrumbList")
+            if not crumbs:
+                errors.append(f"{url}: post has no BreadcrumbList JSON-LD")
+            else:
+                items = crumbs.get("itemListElement") or []
+                if [i.get("position") for i in items] != list(range(1, len(items) + 1)):
+                    errors.append(f"{url}: BreadcrumbList positions are not 1..{len(items)}")
+                if not items or items[-1].get("item") != page.canonical:
+                    errors.append(f"{url}: BreadcrumbList does not end at the page's canonical URL")
+                for i in items:
+                    href = i.get("item", "")
+                    if not href.startswith(SITE) or urlsplit(href).path not in pages:
+                        errors.append(f"{url}: BreadcrumbList item {href} is not a page on the site")
         if "noindex" not in (page.robots or "") and page.canonical and not page.og_image:
             errors.append(f"{url}: indexable page has no og:image social preview")
         if page.og_image and not page.og_image_alt:

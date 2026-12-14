@@ -343,7 +343,14 @@ def build():
                   f'"mainEntityOfPage":"{SITE}{url}",'
                   '"author":{"@type":"Organization","name":"Opus Meum","url":"https://opusmeum.net/"},'
                   + (f'"image":"{SITE}{og_image(p)}",' if p["image"] else "") +
-                  '"publisher":{"@type":"Organization","name":"Opus Meum","logo":{"@type":"ImageObject","url":"https://opusmeum.net/logo.svg"}}}</script>')
+                  '"publisher":{"@type":"Organization","name":"Opus Meum","logo":{"@type":"ImageObject","url":"https://opusmeum.net/logo.svg"}}}</script>\n')
+            # Breadcrumb trail matching the visible "Insights" link above the title.
+            crumbs = [("Opus Meum", BASE[lang]), (t["news"], archive), (p["title"], url)]
+            ld += ('  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList",'
+                   '"itemListElement":['
+                   + ",".join(f'{{"@type":"ListItem","position":{i},"name":{_json(name)},"item":"{SITE}{href}"}}'
+                              for i, (name, href) in enumerate(crumbs, 1))
+                   + ']}</script>')
             og = (f'  <meta property="og:image" content="{SITE}{og_image(p)}">\n'
                   f'  <meta property="og:image:alt" content="{html.escape(p["image_alt"])}">\n'
                   '  <meta name="twitter:card" content="summary_large_image">\n') if p["image"] else ""
