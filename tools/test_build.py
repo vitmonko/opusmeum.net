@@ -115,5 +115,22 @@ class TouchTargets(unittest.TestCase):
         self.assertRegex(rules, r'min-height:\s*44px', ".post-crumb a needs min-height: 44px")
         self.assertRegex(rules, r'display:\s*inline-(?:flex|block)', ".post-crumb a must be inline-flex/inline-block for min-height to apply")
 
+
+class ProductNames(unittest.TestCase):
+    """Microsoft product names follow current Microsoft Learn titles. "Azure AI Document
+    Intelligence" is now "Azure Document Intelligence in Foundry Tools" (checked 14 Dec 2026)."""
+
+    RETIRED = ["Azure AI Document Intelligence", "Form Recognizer"]
+
+    def test_hand_written_pages_use_current_names(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        pages = ["index.html", "lt/index.html", "de/index.html", "projects/governance-monitor/index.html",
+                 "tools/build.py"]
+        for page in pages:
+            with open(os.path.join(root, page), encoding="utf-8") as f:
+                text = f.read()
+            for name in self.RETIRED:
+                self.assertFalse(name in text, f"{page} uses the retired product name '{name}'")
+
 if __name__ == "__main__":
     unittest.main()
