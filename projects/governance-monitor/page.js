@@ -12,6 +12,7 @@ ownerSample.addEventListener('submit', event => {
 
   ownerResult.textContent = `Sample recommendation recorded: ${recommendation}. Next step: IT reviews the recommendation.${reviewSharing}`;
 });
+document.getElementById('owner-fallback').hidden = true;
 ownerSample.hidden = false;
 
 const inventoryFilters = document.getElementById('inventory-filters');
