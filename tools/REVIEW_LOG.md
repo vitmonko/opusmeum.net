@@ -17,6 +17,10 @@ Each run: read this first, do not repeat or reverse what is recorded here, ship 
 - Governance Monitor: tenant pilot verification and architecture sign-off; opusmeum.ai copy still has older wording.
 - Confirm the github-pages environment only accepts deployments from main (not readable through the API proxy).
 
+## 2026-12-15 07:00 (Europe/Vilnius) - scheduled review
+Baseline (main 7962f37; no site changes since the 19:10 run on 14 Dec): unit tests OK, build 60 posts, check_site OK (68 pages). Axe WCAG 2.2 AA (2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, the newest post (EN and LT), /projects/governance-monitor/, /404.html at 320/390/768/1024/1440: 0 violations. No overflow, no external requests, no console/CSP errors; phone targets >= 44 px except the deliberate 32x44 language links below 360 px (styles.css comment). Drive: no updates since 14 Dec 16:27. Web fetch of both 14 Dec post sources (Partner Center December announcements, Copilot Studio blog) was refused again (permission not answered), so they remain unverified.
+Decision: no change. Nothing broken, inaccurate or newly found.
+
 ## 2026-12-15 03:00 (Europe/Vilnius) - scheduled review
 Baseline (main 926cf33; no site changes since the 19:10 run): unit tests OK, build 60 posts, check_site OK (68 pages). Axe WCAG 2.2 AA (2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, the newest post (EN and LT), /projects/governance-monitor/, /404.html at 320/390/768/1024/1440 and reduced motion at 390: 0 violations. No overflow, no external requests, no console/CSP errors; phone targets >= 44 px (Governance Monitor inputs 18 px inside 44 px labels, as before). Drive: no updates since 14 Dec 16:27. Web fetch of the Dynamics 365 Copilot Credits post source (Partner Center, December 2026 announcements) was refused again (permission not answered), so both 14 Dec posts remain unverified.
 Decision: no change. Nothing broken, inaccurate or newly found.
