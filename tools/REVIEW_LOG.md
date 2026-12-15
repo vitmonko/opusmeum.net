@@ -17,6 +17,10 @@ Each run: read this first, do not repeat or reverse what is recorded here, ship 
 - Governance Monitor: tenant pilot verification and architecture sign-off; opusmeum.ai copy still has older wording.
 - Confirm the github-pages environment only accepts deployments from main (not readable through the API proxy).
 
+## 2026-12-15 15:00 (Europe/Vilnius) - scheduled review
+Baseline (main a934223; no site changes since the 19:10 run on 14 Dec): unit tests OK, build 60 posts, check_site OK (68 pages). Axe WCAG 2.2 AA (2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, the Copilot Studio posts (incl. the 14 Dec one), /projects/governance-monitor/, /404.html at 320/390/768/1024/1440: 0 violations. No overflow, no external requests, no console/CSP errors. Drive: no updates since 14 Dec 16:27. The 14 Dec post sources were not re-fetched (refused in four earlier runs).
+Decision: no change. Nothing broken, inaccurate or newly found.
+
 ## 2026-12-15 11:00 (Europe/Vilnius) - scheduled review
 Baseline (main 25042f7; no site changes since the 19:10 run on 14 Dec): unit tests OK, build 60 posts, check_site OK (68 pages). Axe WCAG 2.2 AA (2.5 s settle) on /, /lt/, /de/, /news/, /lt/news/, /de/news/, the newest post (EN and LT), /projects/governance-monitor/, /404.html at 320/390/768/1024/1440: 0 violations. No overflow, no external requests, no console/CSP errors; phone targets as before (skip link is off-screen until focused; Governance Monitor inputs 18 px inside 44 px labels). Drive: no updates since 14 Dec 16:27. Web fetch of the Copilot Studio blog source for the 14 Dec post was refused again (permission not answered), so both 14 Dec posts remain unverified.
 Decision: no change. Nothing broken, inaccurate or newly found.
