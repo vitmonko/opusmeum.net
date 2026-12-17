@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f3f4f6"/>
+  <g transform="translate(-100 0)">
+  <!-- boundary circle with a gap -->
+  <path d="M612 128 A210 210 0 1 0 722 220" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-dasharray="4 30"/>
+  <!-- toggle switch, on -->
+  <rect x="380" y="250" width="320" height="150" rx="75" fill="#000"/>
+  <circle cx="625" cy="325" r="58" fill="#fff"/>
+  <!-- calendar page -->
+  <rect x="820" y="170" width="250" height="280" rx="22" fill="#fff" stroke="#000" stroke-width="12"/>
+  <rect x="820" y="170" width="250" height="70" rx="22" fill="#000"/>
+  <rect x="820" y="210" width="250" height="30" fill="#000"/>
+  <path d="M875 150 V195 M1015 150 V195" stroke="#000" stroke-width="14" stroke-linecap="round"/>
+  <g fill="#dfe2e6">
+    <rect x="855" y="270" width="44" height="44" rx="8"/>
+    <rect x="923" y="270" width="44" height="44" rx="8"/>
+    <rect x="991" y="270" width="44" height="44" rx="8"/>
+    <rect x="855" y="335" width="44" height="44" rx="8"/>
+    <rect x="991" y="335" width="44" height="44" rx="8"/>
+    <rect x="855" y="395" width="44" height="34" rx="8"/>
+  </g>
+  <rect x="923" y="335" width="44" height="44" rx="8" fill="#000"/>
+  </g>
+</svg>

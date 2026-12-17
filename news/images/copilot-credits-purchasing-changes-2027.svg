@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f3f4f6"/>
+  <path d="M90 520 H1110" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <!-- left stack -->
+  <g stroke="#f3f4f6" stroke-width="8">
+    <rect x="170" y="456" width="170" height="54" rx="27" fill="#000"/>
+    <rect x="170" y="406" width="170" height="54" rx="27" fill="#000"/>
+    <rect x="170" y="356" width="170" height="54" rx="27" fill="#000"/>
+    <rect x="170" y="306" width="170" height="54" rx="27" fill="#000"/>
+  </g>
+  <!-- right stack, taller -->
+  <g stroke="#f3f4f6" stroke-width="8">
+    <rect x="560" y="456" width="170" height="54" rx="27" fill="#000"/>
+    <rect x="560" y="406" width="170" height="54" rx="27" fill="#000"/>
+    <rect x="560" y="356" width="170" height="54" rx="27" fill="#000"/>
+    <rect x="560" y="306" width="170" height="54" rx="27" fill="#000"/>
+    <rect x="560" y="256" width="170" height="54" rx="27" fill="#000"/>
+  </g>
+  <!-- up arrow -->
+  <path d="M450 450 V200" stroke="#000" stroke-width="16" stroke-linecap="round"/>
+  <path d="M395 255 L450 195 L505 255" fill="none" stroke="#000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- card with padlock -->
+  <rect x="810" y="170" width="260" height="320" rx="24" fill="#fff" stroke="#000" stroke-width="12"/>
+  <path d="M895 315 V275 A45 45 0 0 1 985 275 V315" fill="none" stroke="#000" stroke-width="14"/>
+  <rect x="870" y="310" width="140" height="110" rx="16" fill="#000"/>
+  <circle cx="940" cy="355" r="14" fill="#f3f4f6"/>
+  <path d="M940 360 V390" stroke="#f3f4f6" stroke-width="10" stroke-linecap="round"/>
+  <path d="M860 450 H1020" stroke="#dfe2e6" stroke-width="14" stroke-linecap="round"/>
+</svg>
