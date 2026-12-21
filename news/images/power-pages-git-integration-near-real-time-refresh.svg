@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f3f4f6"/>
+  <!-- web page window -->
+  <rect x="90" y="130" width="440" height="340" rx="28" fill="#fff" stroke="#000" stroke-width="12"/>
+  <path d="M90 205 H530" stroke="#000" stroke-width="12"/>
+  <circle cx="135" cy="168" r="11" fill="#000"/>
+  <circle cx="172" cy="168" r="11" fill="#dfe2e6"/>
+  <circle cx="209" cy="168" r="11" fill="#dfe2e6"/>
+  <rect x="140" y="250" width="340" height="70" rx="14" fill="#000"/>
+  <rect x="140" y="350" width="220" height="22" rx="11" fill="#dfe2e6"/>
+  <rect x="140" y="396" width="160" height="22" rx="11" fill="#dfe2e6"/>
+  <!-- connector -->
+  <path d="M530 300 H690" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <!-- version graph -->
+  <path d="M740 300 H1080" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <path d="M770 300 C820 300 800 170 860 170 H1000 C1060 170 1030 300 1080 300" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="740" cy="300" r="30" fill="#000"/>
+  <circle cx="860" cy="170" r="30" fill="#fff" stroke="#000" stroke-width="12"/>
+  <circle cx="1000" cy="170" r="30" fill="#fff" stroke="#000" stroke-width="12"/>
+  <circle cx="900" cy="300" r="30" fill="#fff" stroke="#000" stroke-width="12"/>
+  <circle cx="1080" cy="300" r="30" fill="#000"/>
+  <!-- database with refresh arrow -->
+  <ellipse cx="930" cy="455" rx="70" ry="22" fill="#000"/>
+  <rect x="860" y="455" width="140" height="80" fill="#000"/>
+  <ellipse cx="930" cy="535" rx="70" ry="22" fill="#000"/>
+  <path d="M870 490 C900 504 960 504 990 490" fill="none" stroke="#f3f4f6" stroke-width="8" stroke-linecap="round"/>
+  <path d="M830 495 C730 500 650 430 590 410" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <path d="M600 370 L560 405 L605 440" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
