@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f3f4f6"/>
+  <!-- platform boundary (dashed) -->
+  <rect x="80" y="95" width="560" height="440" rx="40" fill="#fff" stroke="#000" stroke-width="12" stroke-dasharray="34 22"/>
+  <!-- platform hub: grid of tiles -->
+  <rect x="140" y="165" width="210" height="300" rx="26" fill="#dfe2e6" stroke="#000" stroke-width="12"/>
+  <rect x="180" y="210" width="56" height="56" rx="12" fill="#000"/>
+  <rect x="254" y="210" width="56" height="56" rx="12" fill="#fff" stroke="#000" stroke-width="8"/>
+  <rect x="180" y="284" width="56" height="56" rx="12" fill="#fff" stroke="#000" stroke-width="8"/>
+  <rect x="254" y="284" width="56" height="56" rx="12" fill="#fff" stroke="#000" stroke-width="8"/>
+  <rect x="180" y="358" width="130" height="56" rx="12" fill="#fff" stroke="#000" stroke-width="8"/>
+  <!-- model inside boundary: solid hexagon -->
+  <path d="M350 315 H430" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <polygon points="510,240 575,277 575,353 510,390 445,353 445,277" fill="#000"/>
+  <circle cx="510" cy="315" r="24" fill="#f3f4f6"/>
+  <!-- model outside boundary: outlined hexagon -->
+  <path d="M575 315 H780" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <polygon points="880,200 965,249 965,347 880,396 795,347 795,249" fill="#fff" stroke="#000" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="880" cy="298" r="30" fill="#000"/>
+  <!-- toggle switch, off -->
+  <rect x="790" y="450" width="180" height="84" rx="42" fill="#dfe2e6" stroke="#000" stroke-width="12"/>
+  <circle cx="832" cy="492" r="28" fill="#fff" stroke="#000" stroke-width="10"/>
+  <!-- small arrow up from switch to model -->
+  <path d="M1040 470 V250" stroke="#000" stroke-width="12" stroke-linecap="round"/>
+  <path d="M1005 285 L1040 245 L1075 285" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
